@@ -17,7 +17,7 @@ async function login() {
 			alert("You logged in successfully as " + data.username);
 			window.location.href = "index.html";
 		} else {
-			alert(data.body);
+			alert("Failed to login");
 		}
 	} catch (e) {
 		console.error("Exception inside login method: ", e);
