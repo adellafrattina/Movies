@@ -1,0 +1,69 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #111;
+  color: white;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #222;
+}
+
+.login-btn {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* Center search */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100px;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+  width: 250px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+/* Forms */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100px;
+}
+
+.movies-box {
+	margin-top: 20px;
+	width: 300px;
+	background: #222;
+	border-radius: 10px;
+	padding: 10px;
+}
+
+.movie-item {
+	padding: 10px;
+	margin: 5px 0;
+	background: #333;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.movie-item:hover {
+	background: #555;
+}
