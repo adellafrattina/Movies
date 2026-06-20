@@ -1,0 +1,43 @@
+[versions]
+assertj = "3.27.7"
+junit = "6.0.3"
+mockito = "5.23.0"
+testcontainers = "2.0.5"
+restassured = "6.0.0"
+playwright = "1.60.0"
+cucumber = "7.34.3"
+
+[libraries]
+assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
+mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockito" }
+testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
+testcontainers-core = { module = "org.testcontainers:testcontainers" }
+testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter" }
+testcontainers-postgres = { module = "org.testcontainers:testcontainers-postgresql" }
+restassured = { module = "io.rest-assured:rest-assured", version.ref = "restassured" }
+playwright = { module = "com.microsoft.playwright:playwright", version.ref = "playwright" }
+cucumber-core = { module = "io.cucumber:cucumber-java", version.ref = "cucumber" }
+cucumber-junit = { module = "io.cucumber:cucumber-junit", version.ref = "cucumber" }
+cucumber-junit-platform-engine = { module = "io.cucumber:cucumber-junit-platform-engine", version.ref = "cucumber" }
+junit-platform-suite-api = { module = "org.junit.platform:junit-platform-suite-api", version.ref = "junit" }
+junit-platform-suite-engine = { module = "org.junit.platform:junit-platform-suite-engine", version.ref = "junit" }
+
+[bundles]
+mockito = [
+	"mockito-core",
+	"mockito-junit-jupiter"
+]
+testcontainers = [
+	"testcontainers-core",
+	"testcontainers-junit-jupiter",
+	"testcontainers-postgres"
+]
+cucumber = [
+	"cucumber-core",
+	"cucumber-junit",
+	"cucumber-junit-platform-engine",
+	"junit-platform-suite-api",
+	"junit-platform-suite-engine"
+]
