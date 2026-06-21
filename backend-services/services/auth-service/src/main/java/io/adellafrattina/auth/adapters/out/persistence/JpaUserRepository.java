@@ -3,10 +3,13 @@ package io.adellafrattina.auth.adapters.out.persistence;
 import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
+import org.springframework.orm.jpa.JpaSystemException;
+import org.springframework.dao.DataAccessResourceFailureException;
 
 import io.adellafrattina.auth.domain.ports.out.UserRepository;
 import io.adellafrattina.auth.adapters.out.persistence.entities.UserMapper;
 import io.adellafrattina.auth.domain.entities.User;
+import io.adellafrattina.auth.domain.exceptions.RepositoryConnectionException;
 
 @Repository
 public class JpaUserRepository implements UserRepository {
@@ -21,7 +24,15 @@ public class JpaUserRepository implements UserRepository {
 	@Override
 	public User save(User user) {
 
-		return UserMapper.toDomain(jpaRepo.save(UserMapper.toEntity(user)));
+		try {
+
+			return UserMapper.toDomain(jpaRepo.save(UserMapper.toEntity(user)));
+		}
+
+		catch (DataAccessResourceFailureException | JpaSystemException e) {
+
+			throw new RepositoryConnectionException(e.getMessage());
+		}
 	}
 
 	@Override
