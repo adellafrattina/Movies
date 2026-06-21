@@ -197,38 +197,38 @@ subprojects {
 	}
 
 	spotbugs {
-		toolVersion.set("4.10.2")
-		ignoreFailures.set(false)
-		showStackTraces.set(true)
-		showProgress.set(true)
+		toolVersion = "4.10.2"
+		ignoreFailures = false
+		showStackTraces = true
+		showProgress = true
 	}
 
 	tasks.withType<com.github.spotbugs.snom.SpotBugsTask>().configureEach {
 		excludeFilter.set(rootProject.file("config/spotbugs/exclude.xml"))
 		reports {
 			create("html") {
-				required.set(true)
+				required = true
 			}
 			create("xml") {
-				required.set(true)
+				required = true
 			}
 		}
 	}
 
 	pitest {
-		targetClasses.set(listOf("io.adellafrattina.*"))
-		targetTests.set(listOf("io.adellafrattina.*Test"))
+		targetClasses = listOf("io.adellafrattina.*")
+		targetTests = listOf("io.adellafrattina.*Test")
 		junit5PluginVersion = "1.2.3"
-		outputFormats.set(listOf("HTML", "XML"))
-		threads.set(4)
-		timestampedReports.set(false)
-		exportLineCoverage.set(true)
-		mutationThreshold.set(80)
-		mutators.set(setOf(
+		outputFormats = listOf("HTML", "XML")
+		threads = 4
+		timestampedReports = false
+		exportLineCoverage = true
+		mutationThreshold = 80
+		mutators = setOf(
 			"DEFAULTS",
 			"STRONGER",
 			"CONDITIONALS_BOUNDARY"
-		))
+		)
 	}
 
 	tasks.check {
