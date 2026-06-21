@@ -24,9 +24,11 @@ import io.adellafrattina.auth.domain.entities.User;
 import io.adellafrattina.auth.domain.exceptions.InvalidCredentianlsException;
 import io.adellafrattina.auth.domain.exceptions.InvalidPasswordException;
 import io.adellafrattina.auth.domain.exceptions.UsernameAlreadyExistsException;
+import io.adellafrattina.testutils.Tags;
 
 @ExtendWith(MockitoExtension.class)
-@Tag("quick")
+@Tag(Tags.AUTH)
+@Tag(Tags.QUICK)
 class AuthControllerTest {
 
 	@Mock
@@ -71,6 +73,7 @@ class AuthControllerTest {
 	}
 
 	@Test
+	@Tag(Tags.EXCEPTION)
 	void loginFails() {
 
 		// SETUP
@@ -102,6 +105,7 @@ class AuthControllerTest {
 	}
 
 	@Test
+	@Tag(Tags.EXCEPTION)
 	void registerFailsForUsernameAlreadyExists() {
 
 		// SETUP
@@ -120,6 +124,7 @@ class AuthControllerTest {
 	}
 
 	@Test
+	@Tag(Tags.EXCEPTION)
 	void registerFailsForInvalidPassword() {
 
 		// SETUP
