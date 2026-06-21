@@ -84,11 +84,12 @@ subprojects {
 
 	testing {
 		suites {
-			configureEach {
+			withType<JvmTestSuite>().configureEach {
 				dependencies {
+					implementation(project(":test-utils"))
 					implementation(rootProject.libs.assertj)
 					implementation(rootProject.libs.junit.jupiter)
-					implementation(rootProject.libs.bundles.mockito)
+					implementation.bundle(rootProject.libs.bundles.mockito)
 				}
 			}
 			named<JvmTestSuite>("test") {
@@ -220,7 +221,17 @@ subprojects {
 	}
 }
 
+// Test-utils project plugins
+project(":test-utils") {
+	apply {
+		plugin("jvm-test-suite")
+		plugin("org.springframework.boot")
+		plugin("io.spring.dependency-management")
+	}
+}
+
 // Remove useless tasks from root
 
 tasks.named<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") { enabled = false }
 tasks.named<Jar>("jar") { enabled = false }
+tasks.named<org.springframework.boot.gradle.tasks.bundling.BootBuildImage>("bootBuildImage") { enabled = false }
