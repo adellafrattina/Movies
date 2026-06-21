@@ -102,12 +102,12 @@ subprojects {
 
 	testing {
 		suites {
-			configureEach {
+			withType<JvmTestSuite>().configureEach {
 				dependencies {
 					implementation(project(":test-utils"))
 					implementation(rootProject.libs.assertj)
 					implementation(rootProject.libs.junit.jupiter)
-					implementation(rootProject.libs.bundles.mockito)
+					implementation.bundle(rootProject.libs.bundles.mockito)
 				}
 			}
 			named<JvmTestSuite>("test") {
