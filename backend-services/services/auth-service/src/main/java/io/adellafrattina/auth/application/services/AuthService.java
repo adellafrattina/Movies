@@ -1,5 +1,8 @@
 package io.adellafrattina.auth.application.services;
 
+import io.adellafrattina.auth.domain.exceptions.InvalidPasswordException;
+import io.adellafrattina.auth.domain.exceptions.RepositoryConnectionException;
+import io.adellafrattina.auth.domain.exceptions.UsernameAlreadyExistsException;
 import org.springframework.stereotype.Service;
 
 import io.adellafrattina.auth.domain.ports.in.LoginUseCase;
@@ -23,6 +26,12 @@ public class AuthService implements LoginUseCase, RegisterUserUseCase {
 
 	@Override
 	public void register(String username, String email, String password) {
+
+		if (userRepository.findByUsername(username).isPresent())
+			throw new UsernameAlreadyExistsException("User name " + username + " already exists");
+
+		if (password.length() < 8)
+			throw new InvalidPasswordException("Password must be at least 8 characters");
 
 		String encoded = passwordEncoder.encode(password);
 		User user = new User(username, email, encoded);
