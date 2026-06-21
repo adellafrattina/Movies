@@ -80,6 +80,9 @@ subprojects {
 					implementation(rootProject.libs.bundles.mockito)
 				}
 			}
+			val test = named<JvmTestSuite>("test") {
+				useJUnitJupiter()
+			}
 			register<JvmTestSuite>("smokeTest") {
 				commonConfig()
 				dependencies {
