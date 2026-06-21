@@ -25,12 +25,14 @@ import org.testcontainers.containers.wait.strategy.Wait;
 import io.restassured.http.ContentType;
 import static io.restassured.RestAssured.given;
 
+import io.adellafrattina.testutils.Tags;
+
 @SpringBootTest(
 		webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT,
 		properties = "server.port=8080"
 )
 @Testcontainers
-@Tag("slow")
+@Tag(Tags.SLOW)
 class WebApplicationSmokeTest {
 
 	static final Network network = Network.newNetwork();
@@ -114,6 +116,7 @@ class WebApplicationSmokeTest {
 	}
 
 	@Test
+	@Tag(Tags.EXCEPTION)
 	void loginFromGatewayWithInvalidCredentialsReturns401() {
 
 		// SETUP
