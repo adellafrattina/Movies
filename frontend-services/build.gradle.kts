@@ -4,8 +4,34 @@ plugins {
 	java
 	`jvm-test-suite`
 
+	jacoco
+	checkstyle
+	pmd
+	id("com.github.spotbugs") version "6.5.8"
+	id("info.solidsoft.pitest") version "1.19.0-rc.3"
+
 	id("org.springframework.boot") version "4.1.0"
 	id("io.spring.dependency-management") version "1.1.7"
+}
+
+data class TagConfig(
+	val included: List<String>,
+	val excluded: List<String>
+)
+
+fun resolveTags(defaultTags: List<String>): TagConfig {
+	fun propList(name: String): List<String>? =
+		if (project.hasProperty(name)) {
+			project.property(name)
+				.toString()
+				.split(",")
+				.map { it.trim() }
+		} else null
+
+	val included = propList("itags") ?: defaultTags
+	val excluded = propList("etags") ?: emptyList()
+
+	return TagConfig(included, excluded)
 }
 
 subprojects {
@@ -14,6 +40,11 @@ subprojects {
 	apply {
 		plugin("java")
 		plugin("jvm-test-suite")
+		plugin("jacoco")
+		plugin("checkstyle")
+		plugin("pmd")
+		plugin("com.github.spotbugs")
+		plugin("info.solidsoft.pitest")
 		plugin("org.springframework.boot")
 		plugin("io.spring.dependency-management")
 	}
@@ -60,6 +91,9 @@ subprojects {
 					implementation(rootProject.libs.bundles.mockito)
 				}
 			}
+			named<JvmTestSuite>("test") {
+				useJUnitJupiter()
+			}
 			register<JvmTestSuite>("smokeTest") {
 				commonConfig()
 				dependencies {
@@ -79,10 +113,114 @@ subprojects {
 			}
 		}
 	}
+
+	// Apply tags
+	val defaultTags = listOf("quick", "slow", "exception")
+	fun Test.applyTags(config: TagConfig) {
+		useJUnitPlatform {
+			includeTags(*config.included.toTypedArray())
+			excludeTags(*config.excluded.toTypedArray())
+		}
+	}
+
+	tasks.test {
+		applyTags(resolveTags(defaultTags))
+		finalizedBy(tasks.jacocoTestReport)
+	}
+	tasks.named<Test>("smokeTest") {
+		applyTags(resolveTags(defaultTags))
+	}
+	tasks.named<Test>("integrationTest") {
+		applyTags(resolveTags(defaultTags))
+	}
+	tasks.named<Test>("e2eTest") {
+		applyTags(resolveTags(defaultTags))
+	}
+
+	// Code analysis
+
+	jacoco {
+		toolVersion = "0.8.14"
+	}
+
+	tasks.jacocoTestReport {
+		dependsOn(tasks.test)
+		reports {
+			xml.required.set(true)
+			html.required.set(true)
+			csv.required.set(false)
+		}
+	}
+
+	tasks.jacocoTestCoverageVerification {
+		violationRules {
+			rule {
+				limit {
+					minimum = "0.80".toBigDecimal()
+				}
+			}
+		}
+	}
+
+	checkstyle {
+		toolVersion = "10.12.4"
+		configFile = rootProject.file("config/checkstyle/checkstyle.xml")
+		isIgnoreFailures = true
+	}
+
+	pmd {
+		toolVersion = "7.25.0"
+		ruleSets = emptyList()
+		rulesMinimumPriority = 3
+		ruleSetFiles = rootProject.files(
+			"config/pmd/ruleset.xml"
+		)
+	}
+
+	spotbugs {
+		toolVersion.set("4.10.2")
+		ignoreFailures.set(false)
+		showStackTraces.set(true)
+		showProgress.set(true)
+	}
+
+	tasks.withType<com.github.spotbugs.snom.SpotBugsTask>().configureEach {
+		excludeFilter.set(rootProject.file("config/spotbugs/exclude.xml"))
+		reports {
+			create("html") {
+				required.set(true)
+			}
+			create("xml") {
+				required.set(true)
+			}
+		}
+	}
+
+	pitest {
+		targetClasses.set(listOf("io.adellafrattina.*"))
+		targetTests.set(listOf("io.adellafrattina.*Test"))
+		junit5PluginVersion = "1.2.3"
+		outputFormats.set(listOf("HTML", "XML"))
+		threads.set(4)
+		timestampedReports.set(false)
+		exportLineCoverage.set(true)
+		mutationThreshold.set(80)
+		mutators.set(setOf(
+			"DEFAULTS",
+			"STRONGER",
+			"CONDITIONALS_BOUNDARY"
+		))
+	}
+
+	tasks.check {
+		dependsOn(
+			tasks.jacocoTestReport,
+			tasks.jacocoTestCoverageVerification
+		)
+	}
 }
 
 // Remove useless tasks from root
 
 tasks.named<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") { enabled = false }
 tasks.named<Jar>("jar") { enabled = false }
-
