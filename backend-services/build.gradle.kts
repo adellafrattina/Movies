@@ -61,7 +61,6 @@ subprojects {
 	fun JvmTestSuite.commonConfig() {
 		dependencies {
 			implementation(project())
-			implementation(project(":test-utils"))
 			implementation(platform(rootProject.libs.testcontainers.bom))
 			implementation.bundle(rootProject.libs.bundles.testcontainers)
 			implementation(rootProject.libs.restassured)
@@ -75,6 +74,7 @@ subprojects {
 		suites {
 			configureEach {
 				dependencies {
+					implementation(project(":test-utils"))
 					implementation(rootProject.libs.assertj)
 					implementation(rootProject.libs.junit.jupiter)
 					implementation(rootProject.libs.bundles.mockito)
