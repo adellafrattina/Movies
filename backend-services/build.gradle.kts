@@ -182,7 +182,7 @@ subprojects {
 	}
 
 	checkstyle {
-		toolVersion = "13.6.0"
+		toolVersion = "10.26.1"
 		configFile = rootProject.file("config/checkstyle/checkstyle.xml")
 		isIgnoreFailures = true
 	}
