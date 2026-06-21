@@ -26,12 +26,11 @@ public class AuthService implements LoginUseCase, RegisterUserUseCase {
 
 		String encoded = passwordEncoder.encode(password);
 		User user = new User(username, email, encoded);
-
 		userRepository.save(user);
 	}
 
 	@Override
-	public User login(String username, String email, String password) {
+	public User login(String username, String password) {
 
 		User user = userRepository.findByUsername(username).orElseThrow(() -> new InvalidCredentianlsException("User not found"));
 		if (!passwordEncoder.matches(password, user.getPassword()))

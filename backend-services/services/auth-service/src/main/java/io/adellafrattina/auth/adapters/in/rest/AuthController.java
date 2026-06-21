@@ -38,7 +38,7 @@ public class AuthController {
 
 		try {
 
-			User user = loginUseCase.login(req.username(), req.email(), req.password());
+			User user = loginUseCase.login(req.username(), req.password());
 			return new LoginResponse(
 					"ok",
 					user.getUsername(),

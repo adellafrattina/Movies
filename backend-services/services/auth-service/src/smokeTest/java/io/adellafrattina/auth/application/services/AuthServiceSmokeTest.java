@@ -51,7 +51,7 @@ class AuthServiceSmokeTest {
 
 		// EXECUTE
 		authService.register(username, email, password);
-		User user = authService.login(username, email, password);
+		User user = authService.login(username, password);
 
 		// VERIFY
 		assertThat(user).isNotNull();
