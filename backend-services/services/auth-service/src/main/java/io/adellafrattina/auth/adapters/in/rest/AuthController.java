@@ -43,8 +43,8 @@ public class AuthController {
 			User user = loginUseCase.login(req.username(), req.password());
 			return new LoginResponse(
 					"ok",
-					user.getUsername(),
-					user.getEmail(),
+					user.username(),
+					user.email(),
 					"valid-jwt-token"
 			);
 		}

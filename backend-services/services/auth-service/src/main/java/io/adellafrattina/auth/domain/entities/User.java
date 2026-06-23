@@ -1,40 +1,16 @@
 package io.adellafrattina.auth.domain.entities;
 
-public class User {
+import org.jspecify.annotations.NonNull;
 
-	private final String username;
-	private final String password;
-	private final String email;
-
-	public User(String username, String email, String password) {
-
-		this.username = username;
-		this.email = email;
-		this.password = password;
-	}
-
-	public String getUsername() {
-
-		return username;
-	}
-
-	public String getPassword() {
-
-		return password;
-	}
-
-	public String getEmail() {
-
-		return email;
-	}
+public record User(String username, String email, String password) {
 
 	@Override
-	public String toString() {
+	public @NonNull String toString() {
 
 		return "{" + username + ", " + email + ", " + password + "}";
 	}
 
-	public boolean isEqualTo(User other) {
+	public boolean isEqualTo(@NonNull User other) {
 
 		return
 				this.username.equals(other.username) &&

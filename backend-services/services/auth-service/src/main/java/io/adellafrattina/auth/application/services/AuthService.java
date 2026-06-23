@@ -41,7 +41,7 @@ public class AuthService implements LoginUseCase, RegisterUserUseCase {
 	public User login(String username, String password) {
 
 		User user = userRepository.findByUsername(username).orElseThrow(() -> new InvalidCredentialsException("User not found"));
-		if (!passwordEncoder.matches(password, user.getPassword()))
+		if (!passwordEncoder.matches(password, user.password()))
 			throw new InvalidCredentialsException();
 
 		return user;

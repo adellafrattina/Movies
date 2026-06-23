@@ -9,9 +9,9 @@ public class UserMapper {
 	public static UserEntity toEntity(User user) {
 
 		return new UserEntity(
-				user.getUsername(),
-				user.getEmail(),
-				user.getPassword()
+				user.username(),
+				user.email(),
+				user.password()
 		);
 	}
 

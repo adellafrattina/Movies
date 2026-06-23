@@ -100,7 +100,7 @@ class JpaUserRepositoryTest {
 		// VERIFY
 		Mockito.verify(jpaRepo).findById(username);
 		assertThat(user).isPresent();
-		assertThat(user.get().getUsername()).isEqualTo(username);
+		assertThat(user.get().username()).isEqualTo(username);
 	}
 
 	@Test
@@ -131,7 +131,7 @@ class JpaUserRepositoryTest {
 		// VERIFY
 		Mockito.verify(jpaRepo).findByEmail(email);
 		assertThat(user).isPresent();
-		assertThat(user.get().getEmail()).isEqualTo(email);
+		assertThat(user.get().email()).isEqualTo(email);
 	}
 
 	@Test

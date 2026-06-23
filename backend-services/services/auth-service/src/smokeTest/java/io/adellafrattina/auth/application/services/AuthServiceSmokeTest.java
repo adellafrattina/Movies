@@ -55,6 +55,6 @@ class AuthServiceSmokeTest {
 
 		// VERIFY
 		assertThat(user).isNotNull();
-		assertThat(user.getEmail()).isEqualTo(email);
+		assertThat(user.email()).isEqualTo(email);
 	}
 }

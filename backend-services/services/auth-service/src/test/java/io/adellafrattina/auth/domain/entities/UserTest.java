@@ -21,7 +21,7 @@ class UserTest {
 		final String str = user.toString();
 
 		// VERIFY
-		assertThat(str).isEqualTo("{" + user.getUsername() + ", " + user.getEmail() + ", " + user.getPassword() + "}");
+		assertThat(str).isEqualTo("{" + user.username() + ", " + user.email() + ", " + user.password() + "}");
 	}
 
 	@Test

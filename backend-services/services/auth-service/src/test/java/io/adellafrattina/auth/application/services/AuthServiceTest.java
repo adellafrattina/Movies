@@ -45,6 +45,8 @@ class AuthServiceTest {
 		final String password = "12345678";
 		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.empty());
 		Mockito.when(passwordEncoder.encode(password)).thenReturn("encodedPassword");
+		final User user = new User(username, email, "encodedPassword");
+		Mockito.when(userRepository.save(user)).thenReturn(user);
 
 		// EXECUTE
 		authService.register(username, email, password);
@@ -52,6 +54,7 @@ class AuthServiceTest {
 		// VERIFY
 		Mockito.verify(userRepository).findByUsername(username);
 		Mockito.verify(passwordEncoder).encode(password);
+		Mockito.verify(userRepository).save(user);
 	}
 
 	@Test
@@ -106,12 +109,12 @@ class AuthServiceTest {
 		final String password = "12345678";
 		final User loggingUser = new User(username, "test@test.com", password);
 		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.of(loggingUser));
-		Mockito.when(passwordEncoder.matches(password, loggingUser.getPassword())).thenReturn(true);
+		Mockito.when(passwordEncoder.matches(password, loggingUser.password())).thenReturn(true);
 
 		// EXECUTE
 		final User loggedUser = authService.login(username, password);
 		Mockito.verify(userRepository).findByUsername(username);
-		Mockito.verify(passwordEncoder).matches(password, loggingUser.getPassword());
+		Mockito.verify(passwordEncoder).matches(password, loggingUser.password());
 
 		// VERIFY
 		assertThat(loggingUser.isEqualTo(loggedUser)).isTrue();
@@ -147,7 +150,7 @@ class AuthServiceTest {
 		final String password = "12345678";
 		final User loggingUser = new User(username, "test@test.com", "87654321");
 		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.of(loggingUser));
-		Mockito.when(passwordEncoder.matches(password, loggingUser.getPassword())).thenReturn(false);
+		Mockito.when(passwordEncoder.matches(password, loggingUser.password())).thenReturn(false);
 
 		// VERIFY
 		assertThatThrownBy(() -> {
