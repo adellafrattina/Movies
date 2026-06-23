@@ -58,8 +58,7 @@ class AuthControllerTest {
 		Mockito.when(loginUseCase.login(request.username(), request.password())).thenReturn(
 				new User(
 						request.username(),
-						"test@test.com",
-						request.password()
+						"test@test.com"
 				)
 		);
 

@@ -2,7 +2,6 @@ package io.adellafrattina.auth.application.services;
 
 import java.util.Optional;
 
-import io.adellafrattina.auth.domain.exceptions.InvalidCredentialsException;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -20,6 +19,7 @@ import io.adellafrattina.auth.domain.ports.out.PasswordEncoder;
 import io.adellafrattina.auth.domain.entities.User;
 import io.adellafrattina.auth.domain.exceptions.InvalidPasswordException;
 import io.adellafrattina.auth.domain.exceptions.UsernameAlreadyExistsException;
+import io.adellafrattina.auth.domain.exceptions.InvalidCredentialsException;
 import io.adellafrattina.testutils.Tags;
 
 @ExtendWith(MockitoExtension.class)
@@ -43,10 +43,11 @@ class AuthServiceTest {
 		final String username = "test";
 		final String email = "test@test.com";
 		final String password = "12345678";
+		final String encodedPassword = "encodedPassword";
 		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.empty());
-		Mockito.when(passwordEncoder.encode(password)).thenReturn("encodedPassword");
-		final User user = new User(username, email, "encodedPassword");
-		Mockito.when(userRepository.save(user)).thenReturn(user);
+		Mockito.when(passwordEncoder.encode(password)).thenReturn(encodedPassword);
+		final User user = new User(username, email);
+		Mockito.when(userRepository.save(user, encodedPassword)).thenReturn(user);
 
 		// EXECUTE
 		authService.register(username, email, password);
@@ -54,7 +55,7 @@ class AuthServiceTest {
 		// VERIFY
 		Mockito.verify(userRepository).findByUsername(username);
 		Mockito.verify(passwordEncoder).encode(password);
-		Mockito.verify(userRepository).save(user);
+		Mockito.verify(userRepository).save(user, encodedPassword);
 	}
 
 	@Test
@@ -65,7 +66,7 @@ class AuthServiceTest {
 		final String username = "test";
 		final String email = "test@test.com";
 		final String password = "12345678";
-		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.of(new User(username, email, password)));
+		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.of(new User(username, email)));
 
 		// VERIFY
 		assertThatThrownBy(() -> {
@@ -107,16 +108,19 @@ class AuthServiceTest {
 		// SETUP
 		final String username = "test";
 		final String password = "12345678";
-		final User loggingUser = new User(username, "test@test.com", password);
+		final String encodedPassword = "encodedPassword";
+		final User loggingUser = new User(username, "test@test.com");
 		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.of(loggingUser));
-		Mockito.when(passwordEncoder.matches(password, loggingUser.password())).thenReturn(true);
+		Mockito.when(userRepository.getPasswordFromUsername(username)).thenReturn(Optional.of(encodedPassword));
+		Mockito.when(passwordEncoder.matches(password, encodedPassword)).thenReturn(true);
 
 		// EXECUTE
 		final User loggedUser = authService.login(username, password);
-		Mockito.verify(userRepository).findByUsername(username);
-		Mockito.verify(passwordEncoder).matches(password, loggingUser.password());
 
 		// VERIFY
+		Mockito.verify(userRepository).findByUsername(username);
+		Mockito.verify(userRepository).getPasswordFromUsername(username);
+		Mockito.verify(passwordEncoder).matches(password, encodedPassword);
 		assertThat(loggingUser.isEqualTo(loggedUser)).isTrue();
 	}
 
@@ -148,16 +152,19 @@ class AuthServiceTest {
 		// SETUP
 		final String username = "test";
 		final String password = "12345678";
-		final User loggingUser = new User(username, "test@test.com", "87654321");
+		final String encodedPassword = "encodedPassword";
+		final User loggingUser = new User(username, "test@test.com");
 		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.of(loggingUser));
-		Mockito.when(passwordEncoder.matches(password, loggingUser.password())).thenReturn(false);
+		Mockito.when(userRepository.getPasswordFromUsername(username)).thenReturn(Optional.of(encodedPassword));
+		Mockito.when(passwordEncoder.matches(password, encodedPassword)).thenReturn(false);
 
 		// VERIFY
 		assertThatThrownBy(() -> {
 
 			// EXECUTE
-			authService.login(username, password);
+			authService.login(username, "12345678");
 			Mockito.verify(userRepository).findByUsername(username);
+			Mockito.verify(userRepository).getPasswordFromUsername(username);
 
 		})
 		.isInstanceOf(InvalidCredentialsException.class)

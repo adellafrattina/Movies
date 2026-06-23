@@ -38,11 +38,12 @@ class JpaUserRepositoryTest {
 	void saveSucceeds() {
 
 		// SETUP
-		final User user = new User("test", "test@test.com", "12345678");
-		Mockito.when(jpaRepo.save(Mockito.any(UserEntity.class))).thenReturn(UserMapper.toEntity(user));
+		final User user = new User("test", "test@test.com");
+		final String password = "12345678";
+		Mockito.when(jpaRepo.save(Mockito.any(UserEntity.class))).thenReturn(UserMapper.toEntity(user, password));
 
 		// EXECUTE
-		final User savedUser = userRepository.save(user);
+		final User savedUser = userRepository.save(user, password);
 
 		// VERIFY
 		Mockito.verify(jpaRepo).save(Mockito.any(UserEntity.class));
@@ -54,15 +55,15 @@ class JpaUserRepositoryTest {
 	void saveFailsForDataAccessResourceFailureException() {
 
 		// SETUP
-		final User user = new User("test", "test@test.com", "12345678");
-		Mockito.when(jpaRepo.save(Mockito.any())).thenThrow(new DataAccessResourceFailureException("DataAccessResourceFailureException"));
+		final User user = new User("test", "test@test.com");
+		Mockito.when(jpaRepo.save(Mockito.any(UserEntity.class))).thenThrow(new DataAccessResourceFailureException("DataAccessResourceFailureException"));
 
 		// VERIFY
 		assertThatThrownBy(() -> {
 
 			// EXECUTE
-			userRepository.save(user);
-			Mockito.verify(jpaRepo).save(Mockito.any());
+			userRepository.save(user, "12345678");
+			Mockito.verify(jpaRepo).save(Mockito.any(UserEntity.class));
 
 		})
 		.isInstanceOf(RepositoryConnectionException.class)
@@ -74,15 +75,15 @@ class JpaUserRepositoryTest {
 	void saveFailsForJpaSystemException() {
 
 		// SETUP
-		final User user = new User("test", "test@test.com", "12345678");
-		Mockito.when(jpaRepo.save(Mockito.any())).thenThrow(new JpaSystemException(new RuntimeException()));
+		final User user = new User("test", "test@test.com");
+		Mockito.when(jpaRepo.save(Mockito.any(UserEntity.class))).thenThrow(new JpaSystemException(new RuntimeException()));
 
 		// VERIFY
 		assertThatThrownBy(() -> {
 
 			// EXECUTE
-			userRepository.save(user);
-			Mockito.verify(jpaRepo).save(Mockito.any());
+			userRepository.save(user, "12345678");
+			Mockito.verify(jpaRepo).save(Mockito.any(UserEntity.class));
 
 		})
 		.isInstanceOf(RepositoryConnectionException.class);

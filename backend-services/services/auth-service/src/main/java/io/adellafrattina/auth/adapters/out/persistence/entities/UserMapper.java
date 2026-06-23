@@ -9,21 +9,20 @@ public class UserMapper {
 		throw new UnsupportedOperationException("Utility class");
 	}
 
-	public static UserEntity toEntity(User user) {
+	public static UserEntity toEntity(final User user, final String password) {
 
 		return new UserEntity(
 				user.username(),
 				user.email(),
-				user.password()
+				password
 		);
 	}
 
-	public static User toDomain(UserEntity entity) {
+	public static User toDomain(final UserEntity entity) {
 
 		return new User(
 				entity.getUsername(),
-				entity.getEmail(),
-				entity.getPassword()
+				entity.getEmail()
 		);
 	}
 }

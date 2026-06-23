@@ -1,5 +1,7 @@
 package io.adellafrattina.auth.application.services;
 
+import java.util.NoSuchElementException;
+
 import org.springframework.stereotype.Service;
 
 import io.adellafrattina.auth.domain.ports.in.LoginUseCase;
@@ -33,15 +35,20 @@ public class AuthService implements LoginUseCase, RegisterUserUseCase {
 			throw new InvalidPasswordException("Password must be at least 8 characters");
 
 		String encoded = passwordEncoder.encode(password);
-		User user = new User(username, email, encoded);
-		userRepository.save(user);
+		User user = new User(username, email);
+		userRepository.save(user, encoded);
 	}
 
 	@Override
 	public User login(String username, String password) {
 
-		User user = userRepository.findByUsername(username).orElseThrow(() -> new InvalidCredentialsException("User not found"));
-		if (!passwordEncoder.matches(password, user.password()))
+		User user = userRepository.findByUsername(username).orElseThrow(
+			() -> new InvalidCredentialsException("User not found")
+		);
+		String hashedPassword = userRepository.getPasswordFromUsername(username).orElseThrow(
+			() -> new NoSuchElementException("Fatal error: password hash should be present if the user was found")
+		);
+		if (!passwordEncoder.matches(password, hashedPassword))
 			throw new InvalidCredentialsException();
 
 		return user;

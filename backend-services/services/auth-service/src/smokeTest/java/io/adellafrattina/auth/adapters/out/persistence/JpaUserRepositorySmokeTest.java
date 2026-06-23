@@ -37,10 +37,10 @@ class JpaUserRepositorySmokeTest {
 	void saveSucceeds() {
 
 		// SETUP
-		User user = new User("test2", "test2@test.com", "12345678");
+		User user = new User("test2", "test2@test.com");
 
 		// EXECUTE
-		User savedUser = userRepository.save(user);
+		User savedUser = userRepository.save(user, "12345678");
 
 		// VERIFY
 		assertThat(savedUser.isEqualTo(user)).isTrue();
@@ -50,13 +50,13 @@ class JpaUserRepositorySmokeTest {
 	void saveFails() {
 
 		// SETUP
-		User user = new User("test2", "test2@test.com", "12345678");
+		User user = new User("test2", "test2@test.com");
 		postgres.stop();
 
 		// EXECUTE + VERIFY
 		assertThatThrownBy(() -> {
 
-			userRepository.save(user);
+			userRepository.save(user, "12345678");
 
 		}).isInstanceOf(RepositoryConnectionException.class);
 	}

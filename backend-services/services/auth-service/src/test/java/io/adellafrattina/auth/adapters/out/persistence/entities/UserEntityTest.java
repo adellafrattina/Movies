@@ -61,21 +61,21 @@ class UserEntityTest {
 		// VERIFY
 		assertThat(entity.getUsername()).isEqualTo(user.username());
 		assertThat(entity.getEmail()).isEqualTo(user.email());
-		assertThat(entity.getPassword()).isEqualTo(user.password());
 	}
 
 	@Test
 	void fromDomainToEntity() {
 
 		// EXECUTE
-		final User user = new User("test", "test@test.com", "12345678");
+		final User user = new User("test", "test@test.com");
+		final String password = "12345678";
 
 		// EXECUTE
-		final UserEntity entity = UserMapper.toEntity(user);
+		final UserEntity entity = UserMapper.toEntity(user, "12345678");
 
 		// VERIFY
 		assertThat(user.username()).isEqualTo(entity.getUsername());
 		assertThat(user.email()).isEqualTo(entity.getEmail());
-		assertThat(user.password()).isEqualTo(entity.getPassword());
+		assertThat(password).isEqualTo(entity.getPassword());
 	}
 }
