@@ -2,9 +2,9 @@ package io.adellafrattina.auth.adapters.out.persistence;
 
 import io.adellafrattina.auth.domain.exceptions.RepositoryConnectionException;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.jdbc.Sql;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -18,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import io.adellafrattina.auth.domain.entities.User;
 
 @SpringBootTest
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@Sql("/users-data.sql")
 @Tag("slow")
 @Tag("repository")
 class JpaUserRepositorySmokeTest {
@@ -28,8 +28,7 @@ class JpaUserRepositorySmokeTest {
 	static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16")
 			.withDatabaseName("auth_db")
 			.withUsername("postgres")
-			.withPassword("postgres")
-			.withInitScript("test-users-data.sql");
+			.withPassword("postgres");
 
 	@Autowired
 	private JpaUserRepository userRepository;
@@ -38,7 +37,7 @@ class JpaUserRepositorySmokeTest {
 	void saveSucceeds() {
 
 		// SETUP
-		User user = new User("test2", "test2@test.com", "1234");
+		User user = new User("test2", "test2@test.com", "12345678");
 
 		// EXECUTE
 		User savedUser = userRepository.save(user);
@@ -51,7 +50,7 @@ class JpaUserRepositorySmokeTest {
 	void saveFails() {
 
 		// SETUP
-		User user = new User("test2", "test2@test.com", "1234");
+		User user = new User("test2", "test2@test.com", "12345678");
 		postgres.stop();
 
 		// EXECUTE + VERIFY

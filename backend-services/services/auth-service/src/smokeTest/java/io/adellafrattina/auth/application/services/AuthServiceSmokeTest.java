@@ -47,7 +47,7 @@ class AuthServiceSmokeTest {
 		// SETUP
 		final String username = "test";
 		final String email = "test@test.com";
-		final String password = "1234";
+		final String password = "12345678";
 
 		// EXECUTE
 		authService.register(username, email, password);

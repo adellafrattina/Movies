@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.jdbc.Sql;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,14 +19,14 @@ import static io.restassured.RestAssured.given;
 import io.adellafrattina.auth.application.services.AuthService;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@Sql("/drop-users-data.sql")
 @Tag("slow")
 @Tag("rest")
 @Tag("controller")
 class AuthControllerSmokeTest {
 
 	@LocalServerPort
-	int port;
+	private int port;
 
 	@Container
 	@ServiceConnection
@@ -51,7 +51,7 @@ class AuthControllerSmokeTest {
 		{
 		  "username": "test",
 		  "email": "test@test.com",
-		  "password": "1234"
+		  "password": "12345678"
 		}
 		""";
 
@@ -67,13 +67,13 @@ class AuthControllerSmokeTest {
 	@Test
 	void loginReturns200() {
 
-		authService.register("test", "test@test.com", "1234");
+		authService.register("test", "test@test.com", "12345678");
 
 		String body = """
 		{
 		  "username": "test",
 		  "email": "test@test.com",
-		  "password": "1234"
+		  "password": "12345678"
 		}
 		""";
 
