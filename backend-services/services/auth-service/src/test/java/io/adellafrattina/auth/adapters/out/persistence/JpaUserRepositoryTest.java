@@ -23,11 +23,10 @@ import io.adellafrattina.auth.adapters.out.persistence.entities.UserMapper;
 import io.adellafrattina.auth.domain.exceptions.RepositoryConnectionException;
 import io.adellafrattina.testutils.Tags;
 
-
 @ExtendWith(MockitoExtension.class)
 @Tag(Tags.AUTH)
 @Tag(Tags.QUICK)
-public class JpaUserRepositoryTest {
+class JpaUserRepositoryTest {
 
 	@Mock
 	SpringDataUserRepository jpaRepo;
