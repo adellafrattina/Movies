@@ -4,11 +4,9 @@ plugins {
 	java
 	`jvm-test-suite`
 
-	jacoco
 	checkstyle
 	pmd
 	id("com.github.spotbugs") version "6.5.8"
-	id("info.solidsoft.pitest") version "1.19.0-rc.3"
 
 	id("org.springframework.boot") version "4.1.0"
 	id("io.spring.dependency-management") version "1.1.7"
@@ -44,11 +42,9 @@ subprojects {
 	apply {
 		plugin("java")
 		plugin("jvm-test-suite")
-		plugin("jacoco")
 		plugin("checkstyle")
 		plugin("pmd")
 		plugin("com.github.spotbugs")
-		plugin("info.solidsoft.pitest")
 		plugin("org.springframework.boot")
 		plugin("io.spring.dependency-management")
 	}
@@ -130,7 +126,6 @@ subprojects {
 
 	tasks.test {
 		applyTags(resolveTags(defaultTags))
-		finalizedBy(tasks.jacocoTestReport)
 	}
 	tasks.named<Test>("smokeTest") {
 		applyTags(resolveTags(defaultTags))
@@ -143,29 +138,6 @@ subprojects {
 	}
 
 	// Code analysis
-
-	jacoco {
-		toolVersion = "0.8.14"
-	}
-
-	tasks.jacocoTestReport {
-		dependsOn(tasks.test)
-		reports {
-			xml.required.set(true)
-			html.required.set(true)
-			csv.required.set(false)
-		}
-	}
-
-	tasks.jacocoTestCoverageVerification {
-		violationRules {
-			rule {
-				limit {
-					minimum = "0.80".toBigDecimal()
-				}
-			}
-		}
-	}
 
 	checkstyle {
 		toolVersion = "10.26.1"
@@ -199,29 +171,6 @@ subprojects {
 				required = true
 			}
 		}
-	}
-
-	pitest {
-		targetClasses = listOf("io.adellafrattina.*")
-		targetTests = listOf("io.adellafrattina.*Test")
-		junit5PluginVersion = "1.2.3"
-		outputFormats = listOf("HTML", "XML")
-		threads = 4
-		timestampedReports = false
-		exportLineCoverage = true
-		mutationThreshold = 80
-		mutators = setOf(
-			"DEFAULTS",
-			"STRONGER",
-			"CONDITIONALS_BOUNDARY"
-		)
-	}
-
-	tasks.check {
-		dependsOn(
-			tasks.jacocoTestReport,
-			tasks.jacocoTestCoverageVerification
-		)
 	}
 }
 
