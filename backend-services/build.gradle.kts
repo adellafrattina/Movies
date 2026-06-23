@@ -16,6 +16,10 @@ plugins {
 	id("io.spring.dependency-management") version "1.1.7"
 }
 
+repositories {
+	mavenCentral()
+}
+
 tasks.register("buildAllImages") {
 	group = "docker"
 	description = "Build all Docker images for microservices."

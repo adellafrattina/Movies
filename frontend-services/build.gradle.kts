@@ -14,6 +14,10 @@ plugins {
 	id("io.spring.dependency-management") version "1.1.7"
 }
 
+repositories {
+	mavenCentral()
+}
+
 data class TagConfig(
 	val included: List<String>,
 	val excluded: List<String>
