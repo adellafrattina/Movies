@@ -222,6 +222,7 @@ subprojects {
 	pitest {
 		targetClasses = listOf("io.adellafrattina.*")
 		targetTests = listOf("io.adellafrattina.*Test")
+		excludedClasses = listOf("io.adellafrattina.*Application")
 		junit5PluginVersion = "1.2.3"
 		outputFormats = listOf("HTML", "XML")
 		threads = 4
@@ -229,16 +230,15 @@ subprojects {
 		exportLineCoverage = true
 		mutationThreshold = 80
 		mutators = setOf(
-			"DEFAULTS",
-			"STRONGER",
-			"CONDITIONALS_BOUNDARY"
+			"ALL"
 		)
 	}
 
 	tasks.check {
 		dependsOn(
 			tasks.jacocoTestReport,
-			tasks.jacocoTestCoverageVerification
+			tasks.jacocoTestCoverageVerification,
+			tasks.pitest
 		)
 	}
 }
@@ -275,3 +275,8 @@ project(":test-utils") {
 tasks.named<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") { enabled = false }
 tasks.named<Jar>("jar") { enabled = false }
 tasks.named<org.springframework.boot.gradle.tasks.bundling.BootBuildImage>("bootBuildImage") { enabled = false }
+tasks.withType<info.solidsoft.gradle.pitest.PitestTask>().configureEach {
+	if (project == rootProject) {
+		enabled = false
+	}
+}
