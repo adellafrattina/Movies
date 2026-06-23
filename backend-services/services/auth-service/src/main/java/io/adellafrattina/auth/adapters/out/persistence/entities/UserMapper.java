@@ -4,6 +4,8 @@ import io.adellafrattina.auth.domain.entities.User;
 
 public class UserMapper {
 
+	private UserMapper() {}
+
 	public static UserEntity toEntity(User user) {
 
 		return new UserEntity(
