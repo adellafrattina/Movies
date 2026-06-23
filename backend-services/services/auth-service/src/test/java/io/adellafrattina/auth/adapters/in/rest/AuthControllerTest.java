@@ -21,7 +21,7 @@ import io.adellafrattina.auth.adapters.in.rest.dto.LoginRequest;
 import io.adellafrattina.auth.adapters.in.rest.dto.LoginResponse;
 import io.adellafrattina.auth.adapters.in.rest.dto.RegisterRequest;
 import io.adellafrattina.auth.domain.entities.User;
-import io.adellafrattina.auth.domain.exceptions.InvalidCredentianlsException;
+import io.adellafrattina.auth.domain.exceptions.InvalidCredentialsException;
 import io.adellafrattina.auth.domain.exceptions.InvalidPasswordException;
 import io.adellafrattina.auth.domain.exceptions.UsernameAlreadyExistsException;
 import io.adellafrattina.testutils.Tags;
@@ -79,7 +79,7 @@ class AuthControllerTest {
 		// SETUP
 		final LoginRequest request = new LoginRequest("test", "1234");
 		Mockito.when(loginUseCase.login(request.username(), request.password())).thenThrow(
-			new InvalidCredentianlsException()
+			new InvalidCredentialsException()
 		);
 
 		// EXECUTE + VERIFY

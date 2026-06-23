@@ -1,8 +1,5 @@
 package io.adellafrattina.auth.application.services;
 
-import io.adellafrattina.auth.domain.exceptions.InvalidPasswordException;
-import io.adellafrattina.auth.domain.exceptions.RepositoryConnectionException;
-import io.adellafrattina.auth.domain.exceptions.UsernameAlreadyExistsException;
 import org.springframework.stereotype.Service;
 
 import io.adellafrattina.auth.domain.ports.in.LoginUseCase;
@@ -10,7 +7,9 @@ import io.adellafrattina.auth.domain.ports.in.RegisterUserUseCase;
 import io.adellafrattina.auth.domain.ports.out.PasswordEncoder;
 import io.adellafrattina.auth.domain.ports.out.UserRepository;
 import io.adellafrattina.auth.domain.entities.User;
-import io.adellafrattina.auth.domain.exceptions.InvalidCredentianlsException;
+import io.adellafrattina.auth.domain.exceptions.InvalidCredentialsException;
+import io.adellafrattina.auth.domain.exceptions.UsernameAlreadyExistsException;
+import io.adellafrattina.auth.domain.exceptions.InvalidPasswordException;
 
 @Service
 public class AuthService implements LoginUseCase, RegisterUserUseCase {
@@ -41,9 +40,9 @@ public class AuthService implements LoginUseCase, RegisterUserUseCase {
 	@Override
 	public User login(String username, String password) {
 
-		User user = userRepository.findByUsername(username).orElseThrow(() -> new InvalidCredentianlsException("User not found"));
+		User user = userRepository.findByUsername(username).orElseThrow(() -> new InvalidCredentialsException("User not found"));
 		if (!passwordEncoder.matches(password, user.getPassword()))
-			throw new InvalidCredentianlsException();
+			throw new InvalidCredentialsException();
 
 		return user;
 	}

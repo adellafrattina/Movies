@@ -12,7 +12,7 @@ import io.adellafrattina.auth.domain.entities.User;
 import io.adellafrattina.auth.adapters.in.rest.dto.LoginRequest;
 import io.adellafrattina.auth.adapters.in.rest.dto.LoginResponse;
 import io.adellafrattina.auth.adapters.in.rest.dto.RegisterRequest;
-import io.adellafrattina.auth.domain.exceptions.InvalidCredentianlsException;
+import io.adellafrattina.auth.domain.exceptions.InvalidCredentialsException;
 import io.adellafrattina.auth.domain.exceptions.InvalidPasswordException;
 import io.adellafrattina.auth.domain.exceptions.UsernameAlreadyExistsException;
 
@@ -49,7 +49,7 @@ public class AuthController {
 			);
 		}
 
-		catch (InvalidCredentianlsException e) {
+		catch (InvalidCredentialsException e) {
 
 			throw new ResponseStatusException(
 					HttpStatus.UNAUTHORIZED,
