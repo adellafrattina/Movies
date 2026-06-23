@@ -29,10 +29,10 @@ import io.adellafrattina.testutils.Tags;
 class JpaUserRepositoryTest {
 
 	@Mock
-	SpringDataUserRepository jpaRepo;
+	private SpringDataUserRepository jpaRepo;
 
 	@InjectMocks
-	JpaUserRepository userRepository;
+	private JpaUserRepository userRepository;
 
 	@Test
 	void saveSucceeds() {

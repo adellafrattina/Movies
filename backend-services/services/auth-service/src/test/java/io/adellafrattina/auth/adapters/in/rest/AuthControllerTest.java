@@ -32,13 +32,13 @@ import io.adellafrattina.testutils.Tags;
 class AuthControllerTest {
 
 	@Mock
-	LoginUseCase loginUseCase;
+	private LoginUseCase loginUseCase;
 
 	@Mock
-	RegisterUserUseCase registerUseCase;
+	private RegisterUserUseCase registerUseCase;
 
 	@InjectMocks
-	AuthController authController;
+	private AuthController authController;
 
 	@Test
 	void healthReturnsStatusOk() {

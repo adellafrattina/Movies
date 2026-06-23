@@ -28,13 +28,13 @@ import io.adellafrattina.testutils.Tags;
 class AuthServiceTest {
 
 	@Mock
-	UserRepository userRepository;
+	private UserRepository userRepository;
 
 	@Mock
-	PasswordEncoder passwordEncoder;
+	private PasswordEncoder passwordEncoder;
 
 	@InjectMocks
-	AuthService authService;
+	private AuthService authService;
 
 	@Test
 	void registerSucceeds() {
