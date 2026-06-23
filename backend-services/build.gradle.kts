@@ -10,7 +10,7 @@ plugins {
 	checkstyle
 	pmd
 	id("com.github.spotbugs") version "6.5.8"
-	id("info.solidsoft.pitest") version "1.19.0-rc.3"
+	id("info.solidsoft.pitest") version "1.19.0"
 
 	id("org.springframework.boot") version "4.1.0"
 	id("io.spring.dependency-management") version "1.1.7"
@@ -220,6 +220,7 @@ subprojects {
 	}
 
 	pitest {
+		verbosity = "QUIET"
 		targetClasses = listOf("io.adellafrattina.*")
 		targetTests = listOf("io.adellafrattina.*Test")
 		excludedClasses = listOf("io.adellafrattina.*Application")
