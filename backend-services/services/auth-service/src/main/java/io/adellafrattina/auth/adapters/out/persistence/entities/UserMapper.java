@@ -4,7 +4,10 @@ import io.adellafrattina.auth.domain.entities.User;
 
 public class UserMapper {
 
-	private UserMapper() {}
+	private UserMapper() {
+
+		throw new UnsupportedOperationException("Utility class");
+	}
 
 	public static UserEntity toEntity(User user) {
 

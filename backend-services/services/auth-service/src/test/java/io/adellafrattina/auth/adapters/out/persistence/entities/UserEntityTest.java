@@ -1,9 +1,13 @@
 package io.adellafrattina.auth.adapters.out.persistence.entities;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import io.adellafrattina.auth.domain.entities.User;
 import io.adellafrattina.testutils.Tags;
@@ -11,6 +15,19 @@ import io.adellafrattina.testutils.Tags;
 @Tag(Tags.AUTH)
 @Tag(Tags.QUICK)
 class UserEntityTest {
+
+	@Test
+	void defaultConstructor() throws NoSuchMethodException {
+
+		// SETUP
+		Constructor<UserMapper> constructor = UserMapper.class.getDeclaredConstructor();
+		constructor.setAccessible(true);
+
+		// EXECUTE + VERIFY
+		assertThatThrownBy(constructor::newInstance)
+			.isInstanceOf(InvocationTargetException.class)
+			.hasCauseInstanceOf(UnsupportedOperationException.class);
+	}
 
 	@Test
 	void settersInstantiateUserEntityClassCorrectly() {
