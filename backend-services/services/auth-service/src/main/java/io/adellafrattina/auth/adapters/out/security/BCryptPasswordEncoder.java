@@ -1,14 +1,13 @@
 package io.adellafrattina.auth.adapters.out.security;
 
 import org.springframework.stereotype.Component;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import io.adellafrattina.auth.domain.ports.out.PasswordEncoder;
 
 @Component
-public class BCryptPasswordEncoderAdapter implements PasswordEncoder {
+public class BCryptPasswordEncoder implements PasswordEncoder {
 
-	private final org.springframework.security.crypto.password.PasswordEncoder encoder = new BCryptPasswordEncoder();
+	private final org.springframework.security.crypto.password.PasswordEncoder encoder = new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
 
 	@Override
 	public String encode(String raw) {
