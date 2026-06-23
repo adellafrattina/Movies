@@ -70,6 +70,7 @@ class AuthControllerTest {
 		Mockito.verify(loginUseCase).login(request.username(), request.password());
 		assertThat(response.status()).isEqualTo("ok");
 		assertThat(response.username()).isEqualTo(request.username());
+		assertThat(response.email()).isEqualTo("test@test.com");
 	}
 
 	@Test
@@ -79,7 +80,7 @@ class AuthControllerTest {
 		// SETUP
 		final LoginRequest request = new LoginRequest("test", "1234");
 		Mockito.when(loginUseCase.login(request.username(), request.password())).thenThrow(
-			new InvalidCredentialsException()
+			new InvalidCredentialsException("InvalidCredentialsException")
 		);
 
 		// EXECUTE + VERIFY
@@ -88,7 +89,11 @@ class AuthControllerTest {
 			authController.login(request);
 			Mockito.verify(loginUseCase).login(request.username(), request.password());
 
-		}).isInstanceOf(ResponseStatusException.class);
+		})
+		.isInstanceOfSatisfying(ResponseStatusException.class, (exception) -> {
+			assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
+		})
+		.hasMessage("401 UNAUTHORIZED \"InvalidCredentialsException\"");
 	}
 
 	@Test
@@ -110,7 +115,7 @@ class AuthControllerTest {
 
 		// SETUP
 		final RegisterRequest request = new RegisterRequest("test", "test@test.com", "1234");
-		Mockito.doThrow(new UsernameAlreadyExistsException())
+		Mockito.doThrow(new UsernameAlreadyExistsException("UsernameAlreadyExistsException"))
 				.when(registerUseCase)
 				.register(request.username(), request.email(), request.password());
 
@@ -120,7 +125,8 @@ class AuthControllerTest {
 		})
 		.isInstanceOfSatisfying(ResponseStatusException.class, (exception) -> {
 			assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
-		});
+		})
+		.hasMessage("409 CONFLICT \"UsernameAlreadyExistsException\"");
 	}
 
 	@Test
@@ -129,7 +135,7 @@ class AuthControllerTest {
 
 		// SETUP
 		final RegisterRequest request = new RegisterRequest("test", "test@test.com", "1234");
-		Mockito.doThrow(new InvalidPasswordException())
+		Mockito.doThrow(new InvalidPasswordException("InvalidPasswordException"))
 				.when(registerUseCase)
 				.register(request.username(), request.email(), request.password());
 
@@ -139,6 +145,7 @@ class AuthControllerTest {
 		})
 		.isInstanceOfSatisfying(ResponseStatusException.class, (exception) -> {
 			assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
-		});
+		})
+		.hasMessage("400 BAD_REQUEST \"InvalidPasswordException\"");
 	}
 }
