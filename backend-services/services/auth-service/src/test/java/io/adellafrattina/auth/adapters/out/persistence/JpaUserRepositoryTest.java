@@ -55,7 +55,7 @@ class JpaUserRepositoryTest {
 
 		// SETUP
 		final User user = new User("test", "test@test.com", "12345678");
-		Mockito.when(jpaRepo.save(Mockito.any())).thenThrow(new DataAccessResourceFailureException(""));
+		Mockito.when(jpaRepo.save(Mockito.any())).thenThrow(new DataAccessResourceFailureException("DataAccessResourceFailureException"));
 
 		// VERIFY
 		assertThatThrownBy(() -> {
@@ -65,7 +65,8 @@ class JpaUserRepositoryTest {
 			Mockito.verify(jpaRepo).save(Mockito.any());
 
 		})
-		.isInstanceOf(RepositoryConnectionException.class);
+		.isInstanceOf(RepositoryConnectionException.class)
+		.hasMessage("DataAccessResourceFailureException");
 	}
 
 	@Test

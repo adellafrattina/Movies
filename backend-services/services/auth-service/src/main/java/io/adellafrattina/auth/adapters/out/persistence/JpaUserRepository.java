@@ -29,9 +29,14 @@ public class JpaUserRepository implements UserRepository {
 			return UserMapper.toDomain(jpaRepo.save(UserMapper.toEntity(user)));
 		}
 
-		catch (DataAccessResourceFailureException | JpaSystemException e) {
+		catch (DataAccessResourceFailureException e) {
 
 			throw new RepositoryConnectionException(e.getMessage());
+		}
+
+		catch (JpaSystemException e) {
+
+			throw new RepositoryConnectionException();
 		}
 	}
 
