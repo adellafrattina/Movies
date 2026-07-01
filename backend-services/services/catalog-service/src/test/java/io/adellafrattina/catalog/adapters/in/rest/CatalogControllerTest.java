@@ -60,11 +60,10 @@ class CatalogControllerTest {
 	void addSucceeds() {
 
 		// SETUP
+		final Integer expectedId = 1;
 		final Movie movie = new Movie("name", 2000, "director", Genre.ACTION);
 		final AddMovieRequest request = new AddMovieRequest(movie.name(), movie.year(), movie.director(), movie.genre());
-		Mockito.doNothing()
-				.when(addMovieUseCase)
-				.add(movie);
+		Mockito.when(addMovieUseCase.add(movie)).thenReturn(expectedId);
 
 		// EXECUTE
 		catalogController.add(request);
@@ -79,9 +78,7 @@ class CatalogControllerTest {
 		// SETUP
 		final Integer id = 1;
 		final RemoveMovieRequest request = new RemoveMovieRequest(id);
-		Mockito.doNothing()
-				.when(removeMovieUseCase)
-				.remove(id);
+		Mockito.when(removeMovieUseCase.remove(id)).thenReturn(new Movie("name", 2000, "director", Genre.ACTION));
 
 		// EXECUTE
 		catalogController.remove(request);

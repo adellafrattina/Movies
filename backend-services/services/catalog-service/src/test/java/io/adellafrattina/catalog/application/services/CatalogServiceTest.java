@@ -37,14 +37,16 @@ class CatalogServiceTest {
 	void addSucceeds() {
 
 		// SETUP
+		final Integer expectedId = 1;
 		final Movie movie = new Movie("name", 2000, "director", Genre.ACTION);
-		Mockito.when(movieRepository.save(movie)).thenReturn(movie);
+		Mockito.when(movieRepository.save(movie)).thenReturn(expectedId);
 
 		// EXECUTE
-		catalogService.add(movie);
+		final Integer id = catalogService.add(movie);
 
 		// VERIFY
 		Mockito.verify(movieRepository).save(movie);
+		assertThat(id).isEqualTo(expectedId);
 	}
 
 	@Test
@@ -52,15 +54,15 @@ class CatalogServiceTest {
 
 		// SETUP
 		final Integer id = 1;
-		Mockito.doNothing()
-				.when(movieRepository)
-				.delete(id);
+		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		Mockito.when(movieRepository.delete(id)).thenReturn(Optional.of(expectedMovie));
 
 		// EXECUTE
-		catalogService.remove(id);
+		final Movie movie = catalogService.remove(id);
 
 		// VERIFY
 		Mockito.verify(movieRepository).delete(id);
+		assertThat(movie.isEqualTo(expectedMovie)).isTrue();
 	}
 
 	@Test

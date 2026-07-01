@@ -4,5 +4,5 @@ import io.adellafrattina.catalog.domain.entities.Movie;
 
 public interface AddMovieUseCase {
 
-	void add(Movie movie);
+	Integer add(Movie movie);
 }

@@ -4,5 +4,5 @@ import io.adellafrattina.catalog.domain.entities.Movie;
 
 public interface RemoveMovieUseCase {
 
-	void remove(Integer id);
+	Movie remove(Integer id);
 }

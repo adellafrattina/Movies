@@ -34,17 +34,17 @@ class JpaMovieRepositoryTest {
 	void saveSucceeds() {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie movie = new Movie("name", 2000, "director", Genre.ACTION);
 		Mockito.when(jpaRepo.save(Mockito.any(MovieEntity.class))).thenReturn(
-				new MovieEntity(expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre())
+				new MovieEntity(movie.name(), movie.year(), movie.director(), movie.genre())
 		);
 
 		// EXECUTE
-		final Movie movie = movieRepository.save(expectedMovie);
+		final Integer id = movieRepository.save(movie);
 
 		// VERIFY
 		Mockito.verify(jpaRepo).save(Mockito.any(MovieEntity.class));
-		assertThat(movie.isEqualTo(expectedMovie)).isTrue();
+		assertThat(id).isNull();
 	}
 
 	@Test
@@ -52,17 +52,22 @@ class JpaMovieRepositoryTest {
 
 		// SETUP
 		final Integer id = 1;
-		Mockito.when(jpaRepo.findById(id)).thenReturn(Optional.of(new MovieEntity("name", 2000, "director", Genre.ACTION)));
+		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		Mockito.when(jpaRepo.findById(id)).thenReturn(Optional.of(new MovieEntity(
+				expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
+		)));
 		Mockito.doNothing()
 				.when(jpaRepo)
 				.delete(Mockito.any(MovieEntity.class));
 
 		// EXECUTE
-		movieRepository.delete(id);
+		final Optional<Movie> movie = movieRepository.delete(id);
 
 		// VERIFY
 		Mockito.verify(jpaRepo).findById(id);
 		Mockito.verify(jpaRepo).delete(Mockito.any(MovieEntity.class));
+		assertThat(movie).isPresent();
+		assertThat(movie.get().isEqualTo(expectedMovie)).isTrue();
 	}
 
 	@Test
@@ -73,11 +78,12 @@ class JpaMovieRepositoryTest {
 		Mockito.when(jpaRepo.findById(id)).thenReturn(Optional.empty());
 
 		// EXECUTE
-		movieRepository.delete(id);
+		final Optional<Movie> movie = movieRepository.delete(id);
 
 		// VERIFY
 		Mockito.verify(jpaRepo).findById(id);
 		Mockito.verify(jpaRepo, Mockito.never()).delete(Mockito.any(MovieEntity.class));
+		assertThat(movie).isNotPresent();
 	}
 
 	@Test

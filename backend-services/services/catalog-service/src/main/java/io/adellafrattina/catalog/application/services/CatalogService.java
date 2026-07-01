@@ -23,15 +23,15 @@ public class CatalogService implements AddMovieUseCase, RemoveMovieUseCase, Sear
 	}
 
 	@Override
-	public void add(final Movie movie) {
+	public Integer add(final Movie movie) {
 
-		movieRepository.save(movie);
+		return movieRepository.save(movie);
 	}
 
 	@Override
-	public void remove(final Integer id) {
+	public Movie remove(final Integer id) {
 
-		movieRepository.delete(id);
+		return movieRepository.delete(id).orElseThrow(MovieNotFoundException::new);
 	}
 
 	@Override

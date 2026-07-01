@@ -22,16 +22,18 @@ public class JpaMovieRepository implements MovieRepository {
 	}
 
 	@Override
-	public Movie save(final Movie movie) {
+	public Integer save(final Movie movie) {
 
-		return MovieMapper.toDomain(jpaRepo.save(MovieMapper.toEntity(movie)));
+		final MovieEntity entity = jpaRepo.save(MovieMapper.toEntity(movie));
+		return entity.getId();
 	}
 
 	@Override
-	public void delete(final Integer id) {
+	public Optional<Movie> delete(final Integer id) {
 
-		Optional<MovieEntity> entity = jpaRepo.findById(id);
+		final Optional<MovieEntity> entity = jpaRepo.findById(id);
 		entity.ifPresent(jpaRepo::delete);
+		return entity.map(MovieMapper::toDomain);
 	}
 
 	@Override

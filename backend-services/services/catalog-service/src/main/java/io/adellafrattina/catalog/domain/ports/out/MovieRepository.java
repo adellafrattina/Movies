@@ -8,8 +8,8 @@ import io.adellafrattina.catalog.domain.entities.Movie;
 
 public interface MovieRepository {
 
-	Movie save(final Movie movie);
-	void delete(final Integer movie);
+	Integer save(final Movie movie);
+	Optional<Movie> delete(final Integer movie);
 	Optional<Movie> findById(final Integer id);
 	List<Movie> findByName(final String name);
 	List<Movie> findByYear(final int year);
