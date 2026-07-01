@@ -2,6 +2,7 @@ package io.adellafrattina.catalog.adapters.in.rest;
 
 import java.util.List;
 
+import io.adellafrattina.catalog.adapters.in.rest.dto.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -20,10 +21,6 @@ import org.mockito.Mockito;
 import io.adellafrattina.catalog.domain.ports.in.AddMovieUseCase;
 import io.adellafrattina.catalog.domain.ports.in.RemoveMovieUseCase;
 import io.adellafrattina.catalog.domain.ports.in.SearchMovieUseCase;
-import io.adellafrattina.catalog.adapters.in.rest.dto.AddMovieRequest;
-import io.adellafrattina.catalog.adapters.in.rest.dto.RemoveMovieRequest;
-import io.adellafrattina.catalog.adapters.in.rest.dto.SearchMovieRequest;
-import io.adellafrattina.catalog.adapters.in.rest.dto.SearchMovieResponse;
 import io.adellafrattina.catalog.domain.entities.Movie;
 import io.adellafrattina.catalog.domain.entities.Genre;
 import io.adellafrattina.catalog.domain.exceptions.MovieNotFoundException;
@@ -66,10 +63,11 @@ class CatalogControllerTest {
 		Mockito.when(addMovieUseCase.add(movie)).thenReturn(expectedId);
 
 		// EXECUTE
-		catalogController.add(request);
+		final AddMovieResponse response = catalogController.add(request);
 
 		// VERIFY
 		Mockito.verify(addMovieUseCase).add(movie);
+		assertThat(response.id()).isEqualTo(expectedId);
 	}
 
 	@Test
@@ -77,14 +75,17 @@ class CatalogControllerTest {
 
 		// SETUP
 		final Integer id = 1;
+		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
 		final RemoveMovieRequest request = new RemoveMovieRequest(id);
-		Mockito.when(removeMovieUseCase.remove(id)).thenReturn(new Movie("name", 2000, "director", Genre.ACTION));
+		Mockito.when(removeMovieUseCase.remove(id)).thenReturn(expectedMovie);
 
 		// EXECUTE
-		catalogController.remove(request);
+		final RemoveMovieResponse response = catalogController.remove(request);
 
 		// VERIFY
 		Mockito.verify(removeMovieUseCase).remove(id);
+		final Movie movie = new Movie(response.name(), response.year(), response.director(), response.genre());
+		assertThat(movie.isEqualTo(expectedMovie)).isTrue();
 	}
 
 	@Test

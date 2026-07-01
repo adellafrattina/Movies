@@ -2,12 +2,13 @@ package io.adellafrattina.catalog.adapters.in.rest;
 
 import java.util.List;
 
-import io.adellafrattina.catalog.adapters.in.rest.dto.SearchMovieResponse;
+import io.adellafrattina.catalog.adapters.in.rest.dto.*;
 import org.jspecify.annotations.NonNull;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,9 +17,6 @@ import org.springframework.web.server.ResponseStatusException;
 import io.adellafrattina.catalog.domain.ports.in.AddMovieUseCase;
 import io.adellafrattina.catalog.domain.ports.in.RemoveMovieUseCase;
 import io.adellafrattina.catalog.domain.ports.in.SearchMovieUseCase;
-import io.adellafrattina.catalog.adapters.in.rest.dto.AddMovieRequest;
-import io.adellafrattina.catalog.adapters.in.rest.dto.RemoveMovieRequest;
-import io.adellafrattina.catalog.adapters.in.rest.dto.SearchMovieRequest;
 import io.adellafrattina.catalog.domain.entities.Movie;
 import io.adellafrattina.catalog.domain.entities.Genre;
 
@@ -44,18 +42,20 @@ public class CatalogController {
 	}
 
 	@PostMapping("/add")
-	public void add(@RequestBody @NonNull AddMovieRequest req) {
+	public AddMovieResponse add(@RequestBody @NonNull AddMovieRequest req) {
 
-		addMovieUseCase.add(new Movie(req.name(), req.year(), req.director(), req.genre()));
+		final Integer id = addMovieUseCase.add(new Movie(req.name(), req.year(), req.director(), req.genre()));
+		return new AddMovieResponse(id);
 	}
 
-	@PostMapping("/remove")
-	public void remove(@RequestBody @NonNull RemoveMovieRequest req) {
+	@DeleteMapping("/remove")
+	public RemoveMovieResponse remove(@RequestBody @NonNull RemoveMovieRequest req) {
 
-		removeMovieUseCase.remove(req.id());
+		final Movie movie = removeMovieUseCase.remove(req.id());
+		return new RemoveMovieResponse(movie.name(), movie.year(), movie.director(), movie.genre());
 	}
 
-	@PostMapping("/search")
+	@GetMapping("/search")
 	public SearchMovieResponse search(@RequestBody @NonNull SearchMovieRequest req) {
 
 		List<Movie> movies = null;
