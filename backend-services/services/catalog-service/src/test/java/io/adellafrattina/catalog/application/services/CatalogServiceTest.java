@@ -38,7 +38,7 @@ class CatalogServiceTest {
 
 		// SETUP
 		final Integer expectedId = 1;
-		final Movie movie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie movie = new Movie(expectedId, "name", 2000, "director", Genre.ACTION);
 		Mockito.when(movieRepository.save(movie)).thenReturn(expectedId);
 
 		// EXECUTE
@@ -54,7 +54,7 @@ class CatalogServiceTest {
 
 		// SETUP
 		final Integer id = 1;
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(id, "name", 2000, "director", Genre.ACTION);
 		Mockito.when(movieRepository.delete(id)).thenReturn(Optional.of(expectedMovie));
 
 		// EXECUTE
@@ -70,7 +70,7 @@ class CatalogServiceTest {
 
 		// SETUP
 		final Integer id = 1;
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(id, "name", 2000, "director", Genre.ACTION);
 		Mockito.when(movieRepository.findById(id)).thenReturn(Optional.of(expectedMovie));
 
 		// EXECUTE
@@ -106,7 +106,7 @@ class CatalogServiceTest {
 
 		// SETUP
 		final String name = "name";
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		Mockito.when(movieRepository.findByName(name)).thenReturn(List.of(expectedMovie));
 
 		// EXECUTE
@@ -142,7 +142,7 @@ class CatalogServiceTest {
 
 		// SETUP
 		final int year = 2000;
-		final Movie expectedMovie = new Movie("name", year, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", year, "director", Genre.ACTION);
 		Mockito.when(movieRepository.findByYear(year)).thenReturn(List.of(expectedMovie));
 
 		// EXECUTE
@@ -178,7 +178,7 @@ class CatalogServiceTest {
 
 		// SETUP
 		final String director = "director";
-		final Movie expectedMovie = new Movie("name", 2000, director, Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, director, Genre.ACTION);
 		Mockito.when(movieRepository.findByDirector(director)).thenReturn(List.of(expectedMovie));
 
 		// EXECUTE
@@ -214,7 +214,7 @@ class CatalogServiceTest {
 
 		// SETUP
 		final Genre genre = Genre.ACTION;
-		final Movie expectedMovie = new Movie("name", 2000, "director", genre);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", genre);
 		Mockito.when(movieRepository.findByGenre(genre)).thenReturn(List.of(expectedMovie));
 
 		// EXECUTE

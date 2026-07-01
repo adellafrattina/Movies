@@ -39,8 +39,8 @@ class MovieEntityTest {
 	@Test
 	void fromEntityToDomain() {
 
-		// EXECUTE
-		final MovieEntity entity = new MovieEntity("name", 2000, "director", Genre.ACTION);
+		// SETUP
+		final MovieEntity entity = new MovieEntity(1, "name", 2000, "director", Genre.ACTION);
 
 		// EXECUTE
 		final Movie movie = MovieMapper.toDomain(entity);
@@ -55,8 +55,8 @@ class MovieEntityTest {
 	@Test
 	void fromDomainToEntity() {
 
-		// EXECUTE
-		final Movie movie = new Movie("name", 2000, "director", Genre.ACTION);
+		// SETUP
+		final Movie movie = new Movie(1, "name", 2000, "director", Genre.ACTION);
 
 		// EXECUTE
 		final MovieEntity entity = MovieMapper.toEntity(movie);

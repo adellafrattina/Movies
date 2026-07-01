@@ -58,8 +58,8 @@ class CatalogControllerTest {
 
 		// SETUP
 		final Integer expectedId = 1;
-		final Movie movie = new Movie("name", 2000, "director", Genre.ACTION);
-		final AddMovieRequest request = new AddMovieRequest(movie.name(), movie.year(), movie.director(), movie.genre());
+		final Movie movie = new Movie(expectedId, "name", 2000, "director", Genre.ACTION);
+		final AddMovieRequest request = new AddMovieRequest(movie.id(), movie.name(), movie.year(), movie.director(), movie.genre());
 		Mockito.when(addMovieUseCase.add(movie)).thenReturn(expectedId);
 
 		// EXECUTE
@@ -75,7 +75,7 @@ class CatalogControllerTest {
 
 		// SETUP
 		final Integer id = 1;
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(id, "name", 2000, "director", Genre.ACTION);
 		final RemoveMovieRequest request = new RemoveMovieRequest(id);
 		Mockito.when(removeMovieUseCase.remove(id)).thenReturn(expectedMovie);
 
@@ -84,7 +84,7 @@ class CatalogControllerTest {
 
 		// VERIFY
 		Mockito.verify(removeMovieUseCase).remove(id);
-		final Movie movie = new Movie(response.name(), response.year(), response.director(), response.genre());
+		final Movie movie = new Movie(response.id(), response.name(), response.year(), response.director(), response.genre());
 		assertThat(movie.isEqualTo(expectedMovie)).isTrue();
 	}
 
@@ -93,8 +93,8 @@ class CatalogControllerTest {
 
 		// SETUP
 		final Integer id = 1;
-		final Movie movie = new Movie("name", 2000, "director", Genre.ACTION);
-		final SearchMovieRequest request = new SearchMovieRequest("id", id);
+		final Movie movie = new Movie(id, "name", 2000, "director", Genre.ACTION);
+		final SearchMovieRequest request = new SearchMovieRequest("id", "" + id);
 		Mockito.when(searchMovieUseCase.searchById(id)).thenReturn(movie);
 
 		// EXECUTE
@@ -112,7 +112,7 @@ class CatalogControllerTest {
 
 		// SETUP
 		final Integer id = 1;
-		final SearchMovieRequest request = new SearchMovieRequest("id", id);
+		final SearchMovieRequest request = new SearchMovieRequest("id", "" + id);
 		Mockito.when(searchMovieUseCase.searchById(id)).thenThrow(new MovieNotFoundException());
 
 		// VERIFY
@@ -132,7 +132,7 @@ class CatalogControllerTest {
 
 		// SETUP
 		final String name = "name";
-		final Movie movie = new Movie(name, 2000, "director", Genre.ACTION);
+		final Movie movie = new Movie(1, name, 2000, "director", Genre.ACTION);
 		final SearchMovieRequest request = new SearchMovieRequest("name", name);
 		Mockito.when(searchMovieUseCase.searchByName(name)).thenReturn(List.of(movie));
 
@@ -171,8 +171,8 @@ class CatalogControllerTest {
 
 		// SETUP
 		final int year = 2000;
-		final Movie movie = new Movie("name", year, "director", Genre.ACTION);
-		final SearchMovieRequest request = new SearchMovieRequest("year", year);
+		final Movie movie = new Movie(1, "name", year, "director", Genre.ACTION);
+		final SearchMovieRequest request = new SearchMovieRequest("year", "" + year);
 		Mockito.when(searchMovieUseCase.searchByYear(year)).thenReturn(List.of(movie));
 
 		// VERIFY
@@ -190,7 +190,7 @@ class CatalogControllerTest {
 
 		// SETUP
 		final int year = 2000;
-		final SearchMovieRequest request = new SearchMovieRequest("year", year);
+		final SearchMovieRequest request = new SearchMovieRequest("year", "" + year);
 		Mockito.when(searchMovieUseCase.searchByYear(year)).thenThrow(new MovieNotFoundException("No movies were found"));
 
 		// VERIFY
@@ -210,7 +210,7 @@ class CatalogControllerTest {
 
 		// SETUP
 		final String director = "director";
-		final Movie movie = new Movie("name", 2000, director, Genre.ACTION);
+		final Movie movie = new Movie(1, "name", 2000, director, Genre.ACTION);
 		final SearchMovieRequest request = new SearchMovieRequest("director", director);
 		Mockito.when(searchMovieUseCase.searchByDirector(director)).thenReturn(List.of(movie));
 
@@ -249,8 +249,8 @@ class CatalogControllerTest {
 
 		// SETUP
 		final Genre genre = Genre.ACTION;
-		final Movie movie = new Movie("name", 2000, "director", genre);
-		final SearchMovieRequest request = new SearchMovieRequest("genre", genre);
+		final Movie movie = new Movie(1, "name", 2000, "director", genre);
+		final SearchMovieRequest request = new SearchMovieRequest("genre", "" + genre);
 		Mockito.when(searchMovieUseCase.searchByGenre(genre)).thenReturn(List.of(movie));
 
 		// EXECUTE
@@ -268,7 +268,7 @@ class CatalogControllerTest {
 
 		// SETUP
 		final Genre genre = Genre.ACTION;
-		final SearchMovieRequest request = new SearchMovieRequest("genre", genre);
+		final SearchMovieRequest request = new SearchMovieRequest("genre", "" + genre);
 		Mockito.when(searchMovieUseCase.searchByGenre(genre)).thenThrow(new MovieNotFoundException("No movies were found"));
 
 		// VERIFY

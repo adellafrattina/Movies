@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://postgres:5432/catalog_db
+    url: jdbc:postgresql://${DB_HOST:catalog-postgres}:${DB_PORT:5432}/${DB_NAME:catalog_db}
     username: postgres
     password: postgres
 

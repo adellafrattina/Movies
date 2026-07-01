@@ -7,6 +7,7 @@ public class MovieMapper {
 	public static MovieEntity toEntity(final Movie movie) {
 
 		return new MovieEntity(
+				movie.id(),
 				movie.name(),
 				movie.year(),
 				movie.director(),
@@ -17,6 +18,7 @@ public class MovieMapper {
 	public static Movie toDomain(final MovieEntity entity) {
 
 		return new Movie(
+				entity.getId(),
 				entity.getName(),
 				entity.getYear(),
 				entity.getDirector(),

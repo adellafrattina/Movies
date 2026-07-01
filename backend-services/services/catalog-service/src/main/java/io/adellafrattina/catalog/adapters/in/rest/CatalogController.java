@@ -44,7 +44,7 @@ public class CatalogController {
 	@PostMapping("/add")
 	public AddMovieResponse add(@RequestBody @NonNull AddMovieRequest req) {
 
-		final Integer id = addMovieUseCase.add(new Movie(req.name(), req.year(), req.director(), req.genre()));
+		final Integer id = addMovieUseCase.add(new Movie(req.id(), req.name(), req.year(), req.director(), req.genre()));
 		return new AddMovieResponse(id);
 	}
 
@@ -52,44 +52,43 @@ public class CatalogController {
 	public RemoveMovieResponse remove(@RequestBody @NonNull RemoveMovieRequest req) {
 
 		final Movie movie = removeMovieUseCase.remove(req.id());
-		return new RemoveMovieResponse(movie.name(), movie.year(), movie.director(), movie.genre());
+		return new RemoveMovieResponse(req.id(), movie.name(), movie.year(), movie.director(), movie.genre());
 	}
 
 	@GetMapping("/search")
-	public SearchMovieResponse search(@RequestBody @NonNull SearchMovieRequest req) {
+	public SearchMovieResponse search(@NonNull SearchMovieRequest req) {
 
-		List<Movie> movies = null;
-		switch (req.by()) {
+		List<Movie> movies = switch (req.by()) {
 			case "id" -> {
 
-				final Integer id = (Integer) req.data();
-				movies = List.of(searchMovieUseCase.searchById(id));
+				final Integer id = Integer.parseInt(req.data());
+				yield List.of(searchMovieUseCase.searchById(id));
 			}
 			case "name" -> {
 
-				final String name = (String) req.data();
-				movies = searchMovieUseCase.searchByName(name);
+				final String name = req.data();
+				yield searchMovieUseCase.searchByName(name);
 			}
 			case "year" -> {
 
-				final Integer year = (Integer) req.data();
-				movies = searchMovieUseCase.searchByYear(year);
+				final int year = Integer.parseInt(req.data());
+				yield searchMovieUseCase.searchByYear(year);
 			}
 			case "director" -> {
 
-				final String director = (String) req.data();
-				movies = searchMovieUseCase.searchByDirector(director);
+				final String director = req.data();
+				yield searchMovieUseCase.searchByDirector(director);
 			}
 			case "genre" -> {
 
-				final Genre genre = (Genre) req.data();
-				movies = searchMovieUseCase.searchByGenre(genre);
+				final Genre genre = Genre.valueOf(req.data());
+				yield searchMovieUseCase.searchByGenre(genre);
 			}
 			default -> throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
 					"'" + req.by() + "' is not a valid value (possible values are: [id, name, year, director, genre])"
 			);
-		}
+		};
 
 		return new SearchMovieResponse(movies);
 	}

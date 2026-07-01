@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+	<meta charset="UTF-8">
+	<title>Add Movie</title>
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="goBack()">&larr; Back</button>
+
+<div class="form-container">
+	<h2>Add Movie</h2>
+
+	<input id="movieId" type="text" placeholder="Movie Id" />
+	<input id="movieName" type="text" placeholder="Movie name" />
+	<input id="movieYear" type="number" placeholder="Year" />
+	<input id="movieDirector" type="text" placeholder="Director name" />
+	<input id="movieGenre" type="text" placeholder="Genre" />
+
+	<button onclick="addMovie()">Add Movie</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/add-movie.js"></script>
+</body>
+</html>

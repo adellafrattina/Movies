@@ -25,6 +25,7 @@ public interface SpringDataMovieRepository extends JpaRepository<MovieEntity, In
 		LENGTH(m.name)
 	""")
 	List<MovieEntity> findByName(@Param("name") final String name);
+
 	List<MovieEntity> findByYear(final int year);
 
 	@Query("""
@@ -41,5 +42,6 @@ public interface SpringDataMovieRepository extends JpaRepository<MovieEntity, In
 		LENGTH(m.director)
 	""")
 	List<MovieEntity> findByDirector(@Param("director") final String director);
+
 	List<MovieEntity> findByGenre(final Genre genre);
 }

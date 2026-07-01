@@ -3,8 +3,6 @@ package io.adellafrattina.catalog.adapters.out.persistence.entities;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.EnumType;
 
@@ -15,7 +13,6 @@ import io.adellafrattina.catalog.domain.entities.Genre;
 public class MovieEntity {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 	private String name;
 	private int year;
@@ -26,8 +23,9 @@ public class MovieEntity {
 
 	public MovieEntity() {}
 
-	public MovieEntity(final String name, final int year, String director, Genre genre) {
+	public MovieEntity(final Integer id, final String name, final int year, String director, Genre genre) {
 
+		this.id = id;
 		this.name = name;
 		this.year = year;
 		this.director = director;

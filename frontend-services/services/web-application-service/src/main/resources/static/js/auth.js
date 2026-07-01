@@ -1,3 +1,22 @@
+const LOGGED_USER_KEY = "loggedInUsername";
+
+function getLoggedInUsername() {
+	return localStorage.getItem(LOGGED_USER_KEY);
+}
+
+function setLoggedInUsername(username) {
+	localStorage.setItem(LOGGED_USER_KEY, username);
+}
+
+function isLoggedIn() {
+	return !!getLoggedInUsername();
+}
+
+function logout() {
+	localStorage.removeItem(LOGGED_USER_KEY);
+	window.location.href = "index.html";
+}
+
 async function login() {
 	try {
 		const username = document.getElementById("loginUsername").value;
@@ -8,12 +27,12 @@ async function login() {
 			headers: {
 				"Content-Type": "application/json"
 			},
-			body: JSON.stringify({ id: username, password })
+			body: JSON.stringify({ username, password })
 		});
 
-		const data = await res.json();
-
 		if (res.ok) {
+			const data = await res.json();
+			setLoggedInUsername(data.username);
 			alert("You logged in successfully as " + data.username);
 			window.location.href = "index.html";
 		} else {
@@ -36,7 +55,7 @@ async function register() {
 			headers: {
 				"Content-Type": "application/json"
 			},
-			body: JSON.stringify({ id: username, email, password })
+			body: JSON.stringify({ username, email, password })
 		});
 
 		if (res.ok) {

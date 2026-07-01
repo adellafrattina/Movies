@@ -76,6 +76,7 @@ class CatalogControllerIntegrationTest {
 		// SETUP
 		final String body = """
 		{
+		  "id": "1",
 		  "name": "name",
 		  "year": "2000",
 		  "director": "director",
@@ -143,7 +144,7 @@ class CatalogControllerIntegrationTest {
 	void removeSuccessful() {
 
 		// SETUP
-		final AddMovieRequest request = new AddMovieRequest("name", 2000, "director", Genre.ACTION);
+		final AddMovieRequest request = new AddMovieRequest(1, "name", 2000, "director", Genre.ACTION);
 		final Integer id = catalogController.add(request).id();
 		final String body = """
 		{
@@ -186,20 +187,15 @@ class CatalogControllerIntegrationTest {
 	void searchByIdSuccessful() {
 
 		// SETUP
-		final AddMovieRequest request = new AddMovieRequest("name", 2000, "director", Genre.ACTION);
+		final AddMovieRequest request = new AddMovieRequest(1, "name", 2000, "director", Genre.ACTION);
 		final Integer id = catalogController.add(request).id();
-		final String body = """
-		{
-		  "by": "id",
-		  "data": %d
-		}
-		""".formatted(id);
 
 		// EXECUTE
 		final SearchMovieResponse response =
 		given()
 				.contentType("application/json")
-				.body(body)
+				.queryParam("by", "id")
+				.queryParam("data", "" + id)
 		.when()
 				.get("/catalog/search")
 		.then()
@@ -215,25 +211,48 @@ class CatalogControllerIntegrationTest {
 	}
 
 	@Test
-	void searchByIdFailsForBadId() {
+	void searchByIdFailsForWrongId() {
 
 		// SETUP
-		final AddMovieRequest request = new AddMovieRequest("name", 2000, "director", Genre.ACTION);
+		final AddMovieRequest request = new AddMovieRequest(1, "name", 2000, "director", Genre.ACTION);
 		final Integer id = catalogController.add(request).id();
-		final String body = """
-		{
-		  "by": "id",
-		  "data": "%d"
-		}
-		""".formatted(id);
 
 		// EXECUTE + VERIFY
 		given()
 				.contentType("application/json")
-				.body(body)
+				.queryParam("by", "id")
+				.queryParam("data", id + 1)
 		.when()
 				.get("/catalog/search")
 		.then()
 				.statusCode(500);
+	}
+
+	@Test
+	void searchByNameSuccessful() {
+
+		// SETUP
+		final String name = "name";
+		final AddMovieRequest request = new AddMovieRequest(1, name, 2000, "director", Genre.ACTION);
+		catalogController.add(request);
+
+		// EXECUTE
+		final SearchMovieResponse response =
+			given()
+					.contentType("application/json")
+					.queryParam("by", "name")
+					.queryParam("data", name)
+			.when()
+					.get("/catalog/search")
+			.then()
+					.statusCode(200)
+					.extract()
+					.as(SearchMovieResponse.class);
+
+		// VERIFY
+		assertThat(response.movies().get(0).name()).isEqualTo(request.name());
+		assertThat(response.movies().get(0).year()).isEqualTo(request.year());
+		assertThat(response.movies().get(0).director()).isEqualTo(request.director());
+		assertThat(response.movies().get(0).genre()).isEqualTo(request.genre());
 	}
 }

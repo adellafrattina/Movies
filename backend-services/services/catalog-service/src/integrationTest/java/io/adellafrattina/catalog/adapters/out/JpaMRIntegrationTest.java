@@ -45,7 +45,7 @@ class JpaMRIntegrationTest {
 	void saveSucceeds() {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", Genre.ACTION);
 
 		// EXECUTE
 		final Integer id = movieRepository.save(expectedMovie);
@@ -60,7 +60,7 @@ class JpaMRIntegrationTest {
 	void deleteSucceeds() {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		final Integer id = movieRepository.save(expectedMovie);
 
 		// EXECUTE
@@ -88,7 +88,7 @@ class JpaMRIntegrationTest {
 	void findByIdSucceeds() {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		final Integer id = movieRepository.save(expectedMovie);
 
 		// EXECUTE
@@ -130,7 +130,7 @@ class JpaMRIntegrationTest {
 	void findByNameSucceeds(final String name) {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("this is the name of the movie", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "this is the name of the movie", 2000, "director", Genre.ACTION);
 		movieRepository.save(expectedMovie);
 
 		// EXECUTE
@@ -146,13 +146,13 @@ class JpaMRIntegrationTest {
 
 		// SETUP
 		final String name = "name";
-		final Movie expectedMovie1 = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie1 = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		movieRepository.save(expectedMovie1);
-		final Movie expectedMovie2 = new Movie("name of", 2001, "director", Genre.ACTION);
+		final Movie expectedMovie2 = new Movie(2, "name of", 2001, "director", Genre.ACTION);
 		movieRepository.save(expectedMovie2);
-		final Movie expectedMovie3 = new Movie("name of the", 2002, "director", Genre.ACTION);
+		final Movie expectedMovie3 = new Movie(3, "name of the", 2002, "director", Genre.ACTION);
 		movieRepository.save(expectedMovie3);
-		final Movie expectedMovie4 = new Movie("name of the movie", 2003, "director", Genre.ACTION);
+		final Movie expectedMovie4 = new Movie(4, "name of the movie", 2003, "director", Genre.ACTION);
 		movieRepository.save(expectedMovie4);
 
 		// EXECUTE
@@ -187,7 +187,7 @@ class JpaMRIntegrationTest {
 
 		// SETUP
 		final int year = 2000;
-		final Movie expectedMovie = new Movie("name", year, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", year, "director", Genre.ACTION);
 		movieRepository.save(expectedMovie);
 
 		// EXECUTE
@@ -226,7 +226,7 @@ class JpaMRIntegrationTest {
 	void findByDirectorSuccessful(final String director) {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "the director of the movie", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "the director of the movie", Genre.ACTION);
 		movieRepository.save(expectedMovie);
 
 		// EXECUTE
@@ -242,13 +242,13 @@ class JpaMRIntegrationTest {
 
 		// SETUP
 		final String director = "director";
-		final Movie expectedMovie1 = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie1 = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		movieRepository.save(expectedMovie1);
-		final Movie expectedMovie2 = new Movie("name", 2001, "director of", Genre.ACTION);
+		final Movie expectedMovie2 = new Movie(2, "name", 2001, "director of", Genre.ACTION);
 		movieRepository.save(expectedMovie2);
-		final Movie expectedMovie3 = new Movie("name", 2002, "director of the", Genre.ACTION);
+		final Movie expectedMovie3 = new Movie(3, "name", 2002, "director of the", Genre.ACTION);
 		movieRepository.save(expectedMovie3);
-		final Movie expectedMovie4 = new Movie("name", 2003, "director of the movie", Genre.ACTION);
+		final Movie expectedMovie4 = new Movie(4, "name", 2003, "director of the movie", Genre.ACTION);
 		movieRepository.save(expectedMovie4);
 
 		// EXECUTE
@@ -269,7 +269,7 @@ class JpaMRIntegrationTest {
 
 		// SETUP
 		final Genre genre = Genre.ACTION;
-		final Movie expectedMovie = new Movie("name", 2000, "director", genre);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", genre);
 		movieRepository.save(expectedMovie);
 
 		// EXECUTE

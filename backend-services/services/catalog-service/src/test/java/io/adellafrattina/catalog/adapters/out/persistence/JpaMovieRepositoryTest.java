@@ -34,9 +34,10 @@ class JpaMovieRepositoryTest {
 	void saveSucceeds() {
 
 		// SETUP
-		final Movie movie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Integer expectedId = 1;
+		final Movie movie = new Movie(expectedId, "name", 2000, "director", Genre.ACTION);
 		Mockito.when(jpaRepo.save(Mockito.any(MovieEntity.class))).thenReturn(
-				new MovieEntity(movie.name(), movie.year(), movie.director(), movie.genre())
+				new MovieEntity(movie.id(), movie.name(), movie.year(), movie.director(), movie.genre())
 		);
 
 		// EXECUTE
@@ -44,7 +45,7 @@ class JpaMovieRepositoryTest {
 
 		// VERIFY
 		Mockito.verify(jpaRepo).save(Mockito.any(MovieEntity.class));
-		assertThat(id).isNull();
+		assertThat(id).isEqualTo(expectedId);
 	}
 
 	@Test
@@ -52,9 +53,9 @@ class JpaMovieRepositoryTest {
 
 		// SETUP
 		final Integer id = 1;
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(id, "name", 2000, "director", Genre.ACTION);
 		Mockito.when(jpaRepo.findById(id)).thenReturn(Optional.of(new MovieEntity(
-				expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
+				expectedMovie.id(), expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
 		)));
 		Mockito.doNothing()
 				.when(jpaRepo)
@@ -91,9 +92,9 @@ class JpaMovieRepositoryTest {
 
 		// SETUP
 		final Integer id = 1;
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(id, "name", 2000, "director", Genre.ACTION);
 		Mockito.when(jpaRepo.findById(id)).thenReturn(Optional.of(new MovieEntity(
-				expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
+				expectedMovie.id(), expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
 		)));
 
 		// EXECUTE
@@ -125,9 +126,9 @@ class JpaMovieRepositoryTest {
 
 		// SETUP
 		final String name = "name";
-		final Movie expectedMovie = new Movie(name, 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, name, 2000, "director", Genre.ACTION);
 		Mockito.when(jpaRepo.findByName(name)).thenReturn(List.of(new MovieEntity(
-				expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
+				expectedMovie.id(), expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
 		)));
 
 		// EXECUTE
@@ -159,9 +160,9 @@ class JpaMovieRepositoryTest {
 
 		// SETUP
 		final int year = 2000;
-		final Movie expectedMovie = new Movie("name", year, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", year, "director", Genre.ACTION);
 		Mockito.when(jpaRepo.findByYear(year)).thenReturn(List.of(new MovieEntity(
-				expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
+				expectedMovie.id(), expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
 		)));
 
 		// EXECUTE
@@ -193,9 +194,9 @@ class JpaMovieRepositoryTest {
 
 		// SETUP
 		final String director = "director";
-		final Movie expectedMovie = new Movie("name", 2000, director, Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, director, Genre.ACTION);
 		Mockito.when(jpaRepo.findByDirector(director)).thenReturn(List.of(new MovieEntity(
-				expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
+				expectedMovie.id(), expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
 		)));
 
 		// EXECUTE
@@ -227,9 +228,9 @@ class JpaMovieRepositoryTest {
 
 		// SETUP
 		final Genre genre = Genre.ACTION;
-		final Movie expectedMovie = new Movie("name", 2000, "director", genre);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", genre);
 		Mockito.when(jpaRepo.findByGenre(genre)).thenReturn(List.of(new MovieEntity(
-				expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
+				expectedMovie.id(), expectedMovie.name(), expectedMovie.year(), expectedMovie.director(), expectedMovie.genre()
 		)));
 
 		// EXECUTE

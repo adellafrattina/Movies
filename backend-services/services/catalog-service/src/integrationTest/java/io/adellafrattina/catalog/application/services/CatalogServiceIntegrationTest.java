@@ -44,7 +44,7 @@ class CatalogServiceIntegrationTest {
 	void addSuccessful() {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", Genre.ACTION);
 
 		// EXECUTE
 		final Integer id = catalogService.add(expectedMovie);
@@ -59,7 +59,7 @@ class CatalogServiceIntegrationTest {
 	void removeSuccessful() {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		final Integer id = catalogService.add(expectedMovie);
 
 		// EXECUTE
@@ -74,7 +74,7 @@ class CatalogServiceIntegrationTest {
 	void searchByIdSuccessful() {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		final Integer id = catalogService.add(expectedMovie);
 
 		// EXECUTE
@@ -120,7 +120,7 @@ class CatalogServiceIntegrationTest {
 	void searchByNameSuccessful(final String searchedName) {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("this is the name of the movie", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "this is the name of the movie", 2000, "director", Genre.ACTION);
 		catalogService.add(expectedMovie);
 
 		// EXECUTE
@@ -136,13 +136,13 @@ class CatalogServiceIntegrationTest {
 
 		// SETUP
 		final String searchedName = "name";
-		final Movie expectedMovie1 = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie1 = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		catalogService.add(expectedMovie1);
-		final Movie expectedMovie2 = new Movie("name of", 2001, "director", Genre.ACTION);
+		final Movie expectedMovie2 = new Movie(2, "name of", 2001, "director", Genre.ACTION);
 		catalogService.add(expectedMovie2);
-		final Movie expectedMovie3 = new Movie("name of the", 2002, "director", Genre.ACTION);
+		final Movie expectedMovie3 = new Movie(3, "name of the", 2002, "director", Genre.ACTION);
 		catalogService.add(expectedMovie3);
-		final Movie expectedMovie4 = new Movie("name of the movie", 2003, "director", Genre.ACTION);
+		final Movie expectedMovie4 = new Movie(4, "name of the movie", 2003, "director", Genre.ACTION);
 		catalogService.add(expectedMovie4);
 
 		// EXECUTE
@@ -181,7 +181,7 @@ class CatalogServiceIntegrationTest {
 
 		// SETUP
 		final int year = 2000;
-		final Movie expectedMovie = new Movie("name", year, "director", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", year, "director", Genre.ACTION);
 		catalogService.add(expectedMovie);
 
 		// EXECUTE
@@ -224,7 +224,7 @@ class CatalogServiceIntegrationTest {
 	void searchByDirectorSuccessful(final String searchedDirector) {
 
 		// SETUP
-		final Movie expectedMovie = new Movie("name", 2000, "the director of the movie", Genre.ACTION);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "the director of the movie", Genre.ACTION);
 		catalogService.add(expectedMovie);
 
 		// EXECUTE
@@ -240,13 +240,13 @@ class CatalogServiceIntegrationTest {
 
 		// SETUP
 		final String searchedDirector = "director";
-		final Movie expectedMovie1 = new Movie("name", 2000, "director", Genre.ACTION);
+		final Movie expectedMovie1 = new Movie(1, "name", 2000, "director", Genre.ACTION);
 		catalogService.add(expectedMovie1);
-		final Movie expectedMovie2 = new Movie("name", 2001, "director of", Genre.ACTION);
+		final Movie expectedMovie2 = new Movie(2, "name", 2001, "director of", Genre.ACTION);
 		catalogService.add(expectedMovie2);
-		final Movie expectedMovie3 = new Movie("name", 2002, "director of the", Genre.ACTION);
+		final Movie expectedMovie3 = new Movie(3, "name", 2002, "director of the", Genre.ACTION);
 		catalogService.add(expectedMovie3);
-		final Movie expectedMovie4 = new Movie("name", 2003, "director of the movie", Genre.ACTION);
+		final Movie expectedMovie4 = new Movie(4, "name", 2003, "director of the movie", Genre.ACTION);
 		catalogService.add(expectedMovie4);
 
 		// EXECUTE
@@ -285,7 +285,7 @@ class CatalogServiceIntegrationTest {
 
 		// SETUP
 		final Genre genre = Genre.ACTION;
-		final Movie expectedMovie = new Movie("name", 2000, "director", genre);
+		final Movie expectedMovie = new Movie(1, "name", 2000, "director", genre);
 		catalogService.add(expectedMovie);
 
 		// EXECUTE
