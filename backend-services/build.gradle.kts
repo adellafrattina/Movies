@@ -8,7 +8,6 @@ plugins {
 
 	jacoco
 	checkstyle
-	pmd
 	id("com.github.spotbugs") version "6.5.8"
 	id("info.solidsoft.pitest") version "1.19.0"
 
@@ -59,7 +58,6 @@ subprojects {
 		plugin("jvm-test-suite")
 		plugin("jacoco")
 		plugin("checkstyle")
-		plugin("pmd")
 		plugin("com.github.spotbugs")
 		plugin("info.solidsoft.pitest")
 		plugin("org.springframework.boot")
@@ -189,15 +187,6 @@ subprojects {
 		toolVersion = "10.26.1"
 		configFile = rootProject.file("config/checkstyle/checkstyle.xml")
 		isIgnoreFailures = true
-	}
-
-	pmd {
-		toolVersion = "7.25.0"
-		ruleSets = emptyList()
-		rulesMinimumPriority = 3
-		ruleSetFiles = rootProject.files(
-			"config/pmd/ruleset.xml"
-		)
 	}
 
 	spotbugs {

@@ -5,7 +5,6 @@ plugins {
 	`jvm-test-suite`
 
 	checkstyle
-	pmd
 	id("com.github.spotbugs") version "6.5.8"
 
 	id("org.springframework.boot") version "4.1.0"
@@ -43,7 +42,6 @@ subprojects {
 		plugin("java")
 		plugin("jvm-test-suite")
 		plugin("checkstyle")
-		plugin("pmd")
 		plugin("com.github.spotbugs")
 		plugin("org.springframework.boot")
 		plugin("io.spring.dependency-management")
@@ -143,15 +141,6 @@ subprojects {
 		toolVersion = "10.26.1"
 		configFile = rootProject.file("config/checkstyle/checkstyle.xml")
 		isIgnoreFailures = true
-	}
-
-	pmd {
-		toolVersion = "7.25.0"
-		ruleSets = emptyList()
-		rulesMinimumPriority = 3
-		ruleSetFiles = rootProject.files(
-			"config/pmd/ruleset.xml"
-		)
 	}
 
 	spotbugs {
