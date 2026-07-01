@@ -1,7 +1,5 @@
 @file:Suppress("UnstableApiUsage")
 
-import org.gradle.kotlin.dsl.invoke
-
 plugins {
 	java
 	`jvm-test-suite`
@@ -26,7 +24,7 @@ tasks.register("buildAllImages") {
 		":api-gateway:bootBuildImage",
 		":auth-service:bootBuildImage",
 		":catalog-service:bootBuildImage",
-		":rating-service:bootBuildImage"
+		":review-service:bootBuildImage"
 	)
 }
 
