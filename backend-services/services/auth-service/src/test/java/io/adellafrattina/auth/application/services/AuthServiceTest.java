@@ -1,5 +1,6 @@
 package io.adellafrattina.auth.application.services;
 
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Tag;
@@ -169,5 +170,30 @@ class AuthServiceTest {
 		})
 		.isInstanceOf(InvalidCredentialsException.class)
 		.hasMessage("Invalid credentials");
+	}
+
+	@Test
+	@Tag(Tags.EXCEPTION)
+	void loginFailsForNoSuchElementException() {
+
+		// SETUP
+		final String username = "test";
+		final String password = "12345678";
+		final String encodedPassword = "encodedPassword";
+		final User loggingUser = new User(username, "test@test.com");
+		Mockito.when(userRepository.findByUsername(username)).thenReturn(Optional.of(loggingUser));
+		Mockito.when(userRepository.getPasswordFromUsername(username)).thenReturn(Optional.empty());
+
+		// VERIFY
+		assertThatThrownBy(() -> {
+
+			// EXECUTE
+			authService.login(username, "12345678");
+			Mockito.verify(userRepository).findByUsername(username);
+			Mockito.verify(userRepository).getPasswordFromUsername(username);
+
+		})
+		.isInstanceOf(NoSuchElementException.class)
+		.hasMessage("Fatal error: password hash should be present if the user was found");
 	}
 }

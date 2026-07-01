@@ -1,6 +1,5 @@
 package io.adellafrattina.auth.adapters.out.persistence;
 
-import io.adellafrattina.auth.domain.exceptions.RepositoryConnectionException;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +12,6 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import io.adellafrattina.auth.domain.entities.User;
 
@@ -44,21 +42,6 @@ class JpaUserRepositorySmokeTest {
 
 		// VERIFY
 		assertThat(savedUser.isEqualTo(user)).isTrue();
-	}
-
-	@Test
-	void saveFails() {
-
-		// SETUP
-		User user = new User("test2", "test2@test.com");
-		postgres.stop();
-
-		// EXECUTE + VERIFY
-		assertThatThrownBy(() -> {
-
-			userRepository.save(user, "12345678");
-
-		}).isInstanceOf(RepositoryConnectionException.class);
 	}
 
 	@Test

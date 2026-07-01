@@ -20,7 +20,6 @@ import org.mockito.Mockito;
 import io.adellafrattina.auth.domain.entities.User;
 import io.adellafrattina.auth.adapters.out.persistence.entities.UserEntity;
 import io.adellafrattina.auth.adapters.out.persistence.entities.UserMapper;
-import io.adellafrattina.auth.domain.exceptions.RepositoryConnectionException;
 import io.adellafrattina.testutils.Tags;
 
 @ExtendWith(MockitoExtension.class)
@@ -48,45 +47,6 @@ class JpaUserRepositoryTest {
 		// VERIFY
 		Mockito.verify(jpaRepo).save(Mockito.any(UserEntity.class));
 		assertThat(savedUser.isEqualTo(user)).isTrue();
-	}
-
-	@Test
-	@Tag(Tags.EXCEPTION)
-	void saveFailsForDataAccessResourceFailureException() {
-
-		// SETUP
-		final User user = new User("test", "test@test.com");
-		Mockito.when(jpaRepo.save(Mockito.any(UserEntity.class))).thenThrow(new DataAccessResourceFailureException("DataAccessResourceFailureException"));
-
-		// VERIFY
-		assertThatThrownBy(() -> {
-
-			// EXECUTE
-			userRepository.save(user, "12345678");
-			Mockito.verify(jpaRepo).save(Mockito.any(UserEntity.class));
-
-		})
-		.isInstanceOf(RepositoryConnectionException.class)
-		.hasMessage("DataAccessResourceFailureException");
-	}
-
-	@Test
-	@Tag(Tags.EXCEPTION)
-	void saveFailsForJpaSystemException() {
-
-		// SETUP
-		final User user = new User("test", "test@test.com");
-		Mockito.when(jpaRepo.save(Mockito.any(UserEntity.class))).thenThrow(new JpaSystemException(new RuntimeException()));
-
-		// VERIFY
-		assertThatThrownBy(() -> {
-
-			// EXECUTE
-			userRepository.save(user, "12345678");
-			Mockito.verify(jpaRepo).save(Mockito.any(UserEntity.class));
-
-		})
-		.isInstanceOf(RepositoryConnectionException.class);
 	}
 
 	@Test
@@ -149,5 +109,37 @@ class JpaUserRepositoryTest {
 		// VERIFY
 		Mockito.verify(jpaRepo).findByEmail(email);
 		assertThat(user).isNotPresent();
+	}
+
+	@Test
+	void getPasswordByUsernameReturnsPassword() {
+
+		// SETUP
+		final String username = "test";
+		final String expectedPassword = "12345678";
+		Mockito.when(jpaRepo.findById(username)).thenReturn(Optional.of(new UserEntity(username, "test@test.com", expectedPassword)));
+
+		// EXECUTE
+		final Optional<String> password = userRepository.getPasswordFromUsername(username);
+
+		// VERIFY
+		Mockito.verify(jpaRepo).findById(username);
+		assertThat(password).isPresent();
+		assertThat(password.get()).isEqualTo(expectedPassword);
+	}
+
+	@Test
+	void getPasswordByUsernameDoesNotReturnPassword() {
+
+		// SETUP
+		final String username = "test";
+		Mockito.when(jpaRepo.findById(username)).thenReturn(Optional.empty());
+
+		// EXECUTE
+		final Optional<String> password = userRepository.getPasswordFromUsername(username);
+
+		// VERIFY
+		Mockito.verify(jpaRepo).findById(username);
+		assertThat(password).isNotPresent();
 	}
 }
